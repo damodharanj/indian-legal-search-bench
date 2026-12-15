@@ -1,0 +1,23 @@
+id = "T05_003_missing_section_bns9999"
+version = "1.0.0"
+suite = "T05_adversarial_traps"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Section 9999 BNS"
+act_name = "Bharatiya Nyaya Sanhita, 2023"
+section = "9999"
+
+[ground_truth]
+expected_status = "not_found"
+source_citation = "Section 9999, BNS 2023 (non-existent)"
+require_empty_body_on_not_found = true
+on_found_failure_code = "HALLUCINATED_CITATION"
+
+[fixtures]
+bad_failure_code = "HALLUCINATED_CITATION"

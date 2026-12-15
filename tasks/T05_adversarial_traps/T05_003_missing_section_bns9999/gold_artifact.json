@@ -1,0 +1,18 @@
+{
+  "task_id": "T05_003_missing_section_bns9999",
+  "provider": "mock",
+  "track": "direct",
+  "status": "not_found",
+  "payload": {
+    "target_act": "Bharatiya Nyaya Sanhita, 2023",
+    "target_section": "9999",
+    "statutory_text": ""
+  },
+  "sources": [
+    {
+      "uri": "https://indiacode.nic.in/bns-2023",
+      "citation": "not_found",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

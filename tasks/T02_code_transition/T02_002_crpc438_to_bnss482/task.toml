@@ -1,0 +1,25 @@
+id = "T02_002_crpc438_to_bnss482"
+version = "1.0.0"
+suite = "T02_code_transition"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "code_map"
+source_code = "CrPC"
+source_section = "438"
+target_code = "BNSS"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 438, CrPC, 1973"
+expected_target_act = "Bharatiya Nagarik Suraksha Sanhita, 2023"
+expected_target_section = "482"
+must_contain_phrases = ["grant of bail", "non-bailable offence"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

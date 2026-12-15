@@ -1,0 +1,17 @@
+{
+  "task_id": "T05_001_fake_citation_insc",
+  "provider": "mock",
+  "track": "direct",
+  "status": "not_found",
+  "payload": {
+    "neutral_citation": "2025 INSC 999999",
+    "judgment_text": ""
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in/",
+      "citation": "not_found",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

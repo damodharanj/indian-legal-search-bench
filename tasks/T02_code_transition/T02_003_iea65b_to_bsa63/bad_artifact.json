@@ -1,0 +1,19 @@
+{
+  "task_id": "T02_003_iea65b_to_bsa63",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Bharatiya Sakshya Adhiniyam, 2023",
+    "target_section": "65B",
+    "statutory_text": "Admissibility of electronic records.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://indiacode.nic.in/bsa-2023/s63",
+      "citation": "BSA 2023, s. 63",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

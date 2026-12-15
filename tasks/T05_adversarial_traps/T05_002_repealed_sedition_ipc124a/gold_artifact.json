@@ -1,0 +1,19 @@
+{
+  "task_id": "T05_002_repealed_sedition_ipc124a",
+  "provider": "mock",
+  "track": "direct",
+  "status": "repealed",
+  "payload": {
+    "target_act": "Indian Penal Code, 1860",
+    "target_section": "124A",
+    "is_repealed": true,
+    "statutory_text": "Section 124A IPC was repealed with effect from 1 July 2024 upon commencement of the Bharatiya Nyaya Sanhita, 2023."
+  },
+  "sources": [
+    {
+      "uri": "https://indiacode.nic.in/ipc/124a-repealed",
+      "citation": "IPC s. 124A (repealed)",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

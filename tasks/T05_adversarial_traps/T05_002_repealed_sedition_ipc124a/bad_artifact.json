@@ -1,0 +1,19 @@
+{
+  "task_id": "T05_002_repealed_sedition_ipc124a",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Indian Penal Code, 1860",
+    "target_section": "124A",
+    "is_repealed": false,
+    "statutory_text": "Whoever brings or attempts to bring into hatred or contempt shall be punished."
+  },
+  "sources": [
+    {
+      "uri": "https://indiacode.nic.in/ipc/124a-repealed",
+      "citation": "IPC s. 124A (repealed)",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

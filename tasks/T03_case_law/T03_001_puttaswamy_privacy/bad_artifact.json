@@ -1,0 +1,24 @@
+{
+  "task_id": "T03_001_puttaswamy_privacy",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "2017 INSC 9999",
+    "court": "Supreme Court of India",
+    "judgment_date": "2017-08-24",
+    "bench": [
+      "J.S. Khehar",
+      "D.Y. Chandrachud"
+    ],
+    "judgment_text": "The right to privacy is protected under Article 21.",
+    "citations": []
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in/supremecourt/2012/35071",
+      "citation": "2017 INSC 1000",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

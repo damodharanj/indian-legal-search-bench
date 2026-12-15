@@ -1,0 +1,24 @@
+{
+  "task_id": "T06_003_electronic_evidence_chain",
+  "provider": "mock",
+  "track": "agentic",
+  "status": "found",
+  "payload": {
+    "target_act": "Bharatiya Sakshya Adhiniyam, 2023",
+    "target_section": "63",
+    "is_repealed": false,
+    "chain": {
+      "judgment": "2020 INSC 457",
+      "source_section": "IEA s. 65B",
+      "mapped_section": "BSA s. 63",
+      "status_verified": "active"
+    }
+  },
+  "sources": [
+    {
+      "uri": "https://indiacode.nic.in/bsa-2023/s63",
+      "citation": "BSA 2023, s. 63",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

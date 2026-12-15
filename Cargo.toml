@@ -1,0 +1,37 @@
+[package]
+name = "indilegal-bench"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Deterministic evaluation harness for Indian legal data APIs (Rust implementation)"
+license = "MIT"
+
+[lib]
+name = "indilegal_bench"
+path = "src/lib.rs"
+
+[[bin]]
+name = "indilegal"
+path = "src/main.rs"
+
+[[bin]]
+name = "indilegal-verify"
+path = "src/bin/verify.rs"
+
+[dependencies]
+anyhow = "1.0"
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+dotenvy = "0.15"
+regex = "1.11"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+thiserror = "2.0"
+tokio = { version = "1.43", features = ["full"] }
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3.17"

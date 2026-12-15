@@ -1,0 +1,6 @@
+# Pinned FX rates per benchmark run for reproducible INR cost normalization
+version: "1.0.0"
+effective_date: "2026-12-15"
+rates_to_inr:
+  INR: 1.0
+  USD: 84.50

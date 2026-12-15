@@ -1,0 +1,19 @@
+{
+  "task_id": "T04_002_namesake_party",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "cnr": "SCIN010100542023",
+    "party_name": "Saroj Sharma v. Santosh Sharma",
+    "court": "Supreme Court of India, New Delhi",
+    "latest_order_date": "2024-01-09"
+  },
+  "sources": [
+    {
+      "uri": "https://services.ecourts.gov.in/cnr/SCIN010100542023",
+      "citation": "SCIN010100542023",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

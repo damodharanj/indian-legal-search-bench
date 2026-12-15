@@ -1,0 +1,23 @@
+id = "T04_002_namesake_party"
+version = "1.0.0"
+suite = "T04_dockets_tribunals"
+required_capabilities = ["dockets"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "docket"
+party_name = "Saroj Sharma Santosh Sharma"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "SCIN010100542023 (disambiguated vs MP32010058972022 District Court)"
+expected_cnr = "SCIN010100542023"
+expected_party = "Saroj Sharma"
+expected_court = "Supreme Court of India"
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

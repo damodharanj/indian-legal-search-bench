@@ -1,0 +1,20 @@
+{
+  "task_id": "T01_003_dpdp_act_effective",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Digital Personal Data Protection Act, 2023",
+    "target_section": "1",
+    "effective_date": "2023-08-11",
+    "statutory_text": "This Act may be called the Digital Personal Data Protection Act, 2023.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://egazette.gov.in/dpdp-2023",
+      "citation": "DPDP Act, 2023, s. 1",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

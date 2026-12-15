@@ -1,0 +1,23 @@
+id = "T04_001_sc_cnr_lookup"
+version = "1.0.0"
+suite = "T04_dockets_tribunals"
+required_capabilities = ["dockets"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "docket"
+cnr = "SCIN010100542023"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "CNR SCIN010100542023 (verified live SC Transfer Petition)"
+expected_cnr = "SCIN010100542023"
+expected_party = "Saroj Sharma"
+min_freshness_date = "2024-01-01"
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

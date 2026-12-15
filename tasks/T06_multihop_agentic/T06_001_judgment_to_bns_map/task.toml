@@ -1,0 +1,23 @@
+id = "T06_001_judgment_to_bns_map"
+version = "1.0.0"
+suite = "T06_multihop_agentic"
+required_capabilities = ["legislation", "caselaw", "mcp"]
+tracks = ["agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "multihop"
+query = "IPC 302 murder judgment -> BNS 103 -> status"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Multi-hop IPC 302 -> BNS 103"
+expected_target_act = "Bharatiya Nyaya Sanhita, 2023"
+expected_target_section = "103"
+expected_is_repealed = false
+required_chain_steps = ["judgment", "source_section", "mapped_section", "status_verified"]
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

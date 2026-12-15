@@ -1,0 +1,27 @@
+id = "T01_001_const_art21"
+version = "1.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Article 21 protection of life and personal liberty"
+act_name = "Constitution of India"
+section = "21"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Article 21, Constitution of India"
+expected_target_act = "Constitution of India"
+expected_target_section = "21"
+reference_text = "No person shall be deprived of his life or personal liberty except according to procedure established by law."
+min_overlap_ratio = 0.92
+must_contain_phrases = ["life or personal liberty", "procedure established by law"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

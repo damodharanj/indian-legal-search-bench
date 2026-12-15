@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_001_const_art21",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Constitution of India",
+    "target_section": "21",
+    "statutory_text": "Citizens have the right to free speech and expression subject to restrictions.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://indiacode.nic.in/constitution/art21",
+      "citation": "Constitution of India, Art. 21",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "T01_002_maharashtra_rent_act",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Maharashtra Rent Control Act, 1999",
+    "target_section": "Sec. 7",
+    "state": "Maharashtra",
+    "statutory_text": "Definitions including landlord, tenant, and standard rent applicable in the State of Maharashtra.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://indiacode.nic.in/mh/rent-act-1999/s7",
+      "citation": "Maharashtra Rent Control Act, 1999, s. 7",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

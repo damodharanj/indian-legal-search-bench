@@ -1,0 +1,21 @@
+{
+  "task_id": "T03_003_navtej_johar_quote",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "2018 INSC 790",
+    "court": "Supreme Court of India",
+    "judgment_text": "Constitutional morality is not a mere majoritarian view; it embraces inclusivity and dignity.",
+    "citations": [
+      "2017 INSC 1000"
+    ]
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in/navtej-2018",
+      "citation": "2018 INSC 790",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

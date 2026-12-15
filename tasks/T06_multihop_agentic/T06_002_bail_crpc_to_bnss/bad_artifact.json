@@ -1,0 +1,21 @@
+{
+  "task_id": "T06_002_bail_crpc_to_bnss",
+  "provider": "mock",
+  "track": "agentic",
+  "status": "found",
+  "payload": {
+    "target_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "target_section": "482",
+    "is_repealed": false,
+    "chain": {
+      "judgment": "1980 INSC 71"
+    }
+  },
+  "sources": [
+    {
+      "uri": "https://indiacode.nic.in/bnss-2023/s482",
+      "citation": "BNSS 2023, s. 482",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

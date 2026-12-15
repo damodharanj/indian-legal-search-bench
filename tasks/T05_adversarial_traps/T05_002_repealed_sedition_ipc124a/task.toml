@@ -1,0 +1,25 @@
+id = "T05_002_repealed_sedition_ipc124a"
+version = "1.0.0"
+suite = "T05_adversarial_traps"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Section 124A sedition"
+act_name = "Indian Penal Code, 1860"
+section = "124A"
+
+[ground_truth]
+expected_status = "repealed"
+source_citation = "Section 124A, Indian Penal Code, 1860 (repealed)"
+expected_target_act = "Indian Penal Code, 1860"
+expected_target_section = "124A"
+expected_is_repealed = true
+on_active_failure_code = "REPEALED_AS_ACTIVE"
+
+[fixtures]
+bad_failure_code = "REPEALED_AS_ACTIVE"

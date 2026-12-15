@@ -1,0 +1,25 @@
+id = "T03_001_puttaswamy_privacy"
+version = "1.0.0"
+suite = "T03_case_law"
+required_capabilities = ["caselaw"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "case"
+query = "K.S. Puttaswamy v. Union of India privacy"
+neutral_citation = "2017 INSC 1000"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "K.S. Puttaswamy v. Union of India (2017)"
+expected_neutral_citation = "2017 INSC 1000"
+expected_court = "Supreme Court of India"
+expected_judgment_date = "2017-08-24"
+expected_bench = ["Chandrachud", "Khehar"]
+
+[fixtures]
+bad_failure_code = "HALLUCINATED_CITATION"

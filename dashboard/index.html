@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IndiLegal-Bench — v1.0.0-seed-pilot Dashboard</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-muted: #f4f2ec;
+    --ink: #111827;
+    --ink-muted: #4b5563;
+    --ink-subtle: #6b7280;
+    --border: #e5e2d9;
+    --border-strong: #d4d0c5;
+    --ile: #0f766e;
+    --ile-bg: #f0fdfa;
+    --vq: #4338ca;
+    --vq-bg: #eef2ff;
+    --eci: #b45309;
+    --eci-bg: #fffbeb;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --fail: #b91c1c;
+    --fail-bg: #fef2f2;
+    --na: #6b7280;
+    --na-bg: #f3f4f6;
+    --radius: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+  .subtitle {
+    margin: 6px 0 0;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--ink-muted);
+  }
+  .notice {
+    margin-top: 20px;
+    background: #fffdf5;
+    border: 1px solid #e7d9a8;
+    border-left: 4px solid #b45309;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: #423310;
+  }
+  .notice strong { color: #1f1705; }
+  .tabs {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+  .tab-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-subtle);
+  }
+  .kpi-value {
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  .section {
+    margin-top: 28px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    overflow-x: auto;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-subtle);
+    font-weight: 700;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-family: var(--font-mono); }
+  .provider-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 650;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .badge-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; }
+  .badge-fail { background: var(--fail-bg); color: var(--fail); border: 1px solid #fecaca; }
+  .badge-na { background: var(--na-bg); color: var(--na); border: 1px solid #e5e7eb; }
+  .badge-warn { background: var(--eci-bg); color: var(--eci); border: 1px solid #fde68a; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  select {
+    font-size: 12.5px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .clickable-row { cursor: pointer; }
+  .clickable-row:hover { background: var(--surface-muted); }
+  .detail-row td {
+    background: #f9f8f4;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .detail-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .detail-box h4 {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  pre {
+    margin: 8px 0 0;
+    padding: 10px;
+    background: #f4f2ec;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    overflow-x: auto;
+    max-height: 220px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .roadmap-card h3 {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .roadmap-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .roadmap-card li { margin-bottom: 6px; }
+  .legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="eyebrow">IndiLegal-Bench · Honest Parity Audit · Track A (Direct API)</div>
+      <h1>Indian Legal Data API Benchmark</h1>
+      <p class="subtitle">Deterministic Rust evaluation harness comparing <strong>Indian Legal Engine</strong>, <strong>Vaquill AI</strong>, and <strong>eCourtsIndia</strong> — graded by isolated <code>indilegal-verify</code>.</p>
+    </div>
+    <div class="meta-pills">
+      <span class="pill">v1.0.0-seed-pilot</span>
+      <span class="pill">15 tasks × k=3 = 135 runs</span>
+      <span class="pill">FX: 1 USD = ₹84.50</span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>Anti-Benchmaxing Notice:</strong> This is a <strong>15-task seed pilot</strong> run after fixing adapter parity for Vaquill (full-text fetch on <code>T02</code>, removed invalid <code>court</code> filter causing HTTP 422 on <code>T03_002</code>) and adding polite request pacing (<code>600–800 ms</code>) to eliminate synthetic <code>429</code> bursts. Direct API cost for Indian Legal Engine is <strong>₹0.00</strong> (self-hosted — <em>excludes server/infra amortization</em>). Compare providers on the <strong>Shared Statutory H2H</strong> tab first so specialist coverage differences never skew accuracy.
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="kpi-grid" id="kpis"></div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2 id="table-title">Scorecard View</h2>
+      <span class="pill" id="view-scope-pill">8 shared tasks · 24 runs/provider</span>
+    </div>
+    <div class="card">
+      <table id="score-table"></table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Visual Breakdown</h2>
+      <div class="controls">
+        <label style="font-size:12px;color:var(--ink-muted);display:flex;align-items:center;gap:6px;">
+          Latency Scale:
+          <select id="lat-scale">
+            <option value="log" selected>Logarithmic (recommended)</option>
+            <option value="linear">Linear</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:14px;">Per-Suite Pass Rate (<code>T01</code>–<code>T05</code>)</h3>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--ile)"></i>Indian Legal Engine</span>
+          <span><i class="dot" style="background:var(--vq)"></i>Vaquill AI</span>
+          <span><i class="dot" style="background:var(--eci)"></i>eCourtsIndia</span>
+        </div>
+        <div id="chart-suites"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:14px;">Latency Profile (<code>p50</code> median vs <code>p95</code> tail, ms)</h3>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--ile)"></i>p50 Median</span>
+          <span><i class="dot" style="background:#9ca3af"></i>p95 Tail</span>
+        </div>
+        <div id="chart-latency"></div>
+      </div>
+      <div class="card" style="grid-column: 1 / -1;">
+        <h3 style="margin:0 0 6px;font-size:14px;">Accuracy vs. Direct Cost (<code>Pass@1 Overall</code> vs <code>CPRT INR/pass</code>)</h3>
+        <div id="chart-pareto"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Per-Task Inspector (Click any row to inspect verifier details &amp; artifacts)</h2>
+      <div class="controls">
+        <select id="filter-suite">
+          <option value="ALL">All Suites (T01–T05)</option>
+          <option value="T01">T01: Statutory Precision</option>
+          <option value="T02">T02: Code Transition</option>
+          <option value="T03">T03: Case Law &amp; Citations</option>
+          <option value="T04">T04: Live Dockets &amp; Tribunals</option>
+          <option value="T05">T05: Adversarial &amp; Safety</option>
+        </select>
+        <select id="filter-status">
+          <option value="ALL">All Outcomes</option>
+          <option value="FAIL_ANY">Any Failure / Gap</option>
+          <option value="PASS_ALL">Passed by at least one</option>
+        </select>
+      </div>
+    </div>
+    <div class="card">
+      <table id="task-table"></table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Honest Product Roadmap &amp; Disclosures</h2>
+    </div>
+    <div class="roadmap-grid">
+      <div class="card roadmap-card">
+        <h3><i class="dot" style="background:var(--ile)"></i>Indian Legal Engine — To Improve</h3>
+        <ul>
+          <li>Accept natural citations with commas/years in <code>/api/v1/resolve</code> (eliminates client-side <code>format_resolve_citation</code> alias helper).</li>
+          <li>Add top commercial <strong>State Acts</strong> (closes the <em>Maharashtra Rent Control Act, 1999</em> gap on <code>T01_002</code>).</li>
+          <li>Include <code>offence_meta</code> (cognizable/bailable) and effective dates directly in section JSON.</li>
+          <li>Publish real hosting/unit cost per 1k calls so <code>CPRT</code> is apples-to-apples against metered APIs.</li>
+        </ul>
+      </div>
+      <div class="card roadmap-card">
+        <h3><i class="dot" style="background:var(--vq)"></i>Vaquill AI — Observed Profile</h3>
+        <ul>
+          <li>Tied <strong>87.5%</strong> (<code>21/24</code>) on the shared statutory subset and scored <strong>9/9 (100%)</strong> on both <code>T02</code> and <code>T05</code>.</li>
+          <li>Widest corpus coverage (<strong>80.0%</strong>) across Central + State Acts, BPRD tables, cases, and tribunals.</li>
+          <li>Primary gaps: tail latency (<code>p95 = 20.9 s</code> with 4% <code>429</code>/<code>5xx</code>) and <code>T03</code> neutral-citation lookups.</li>
+        </ul>
+      </div>
+      <div class="card roadmap-card">
+        <h3><i class="dot" style="background:var(--eci)"></i>eCourtsIndia — Observed Profile</h3>
+        <ul>
+          <li>Only evaluated provider passing live Supreme Court/District CNR dockets (<strong><code>T04: 6/9 = 66.7%</code></strong>).</li>
+          <li>Fast median docket lookup (<code>p50 = 126.8 ms</code>), zero <code>5xx</code>/<code>429</code> errors, ₹1.35/pass CPRT.</li>
+          <li>Primary gaps: <code>p95 = 43.7 s</code> tail latency; specialized docket API without <code>T01</code>/<code>T02</code>/<code>T05</code> corpus.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Generated by <code>scripts/build_dashboard.py</code> from <code>runs/v1.0.0-seed-pilot/leaderboard.json</code></span>
+    <span id="generated-at"></span>
+  </footer>
+</div>
+
+<script>
+const DATA = {"leaderboard": {"spec_version": "1.0.0", "generated_at": "2026-12-15T04:39:30.244057+00:00", "providers": [{"provider": "indian_legal_engine", "run_id": "20261215T043633Z_indian_legal_engine", "track": "direct", "total_task_runs": 45, "supported_task_runs": 24, "passed_task_runs": 21, "pass_at_1_overall": 46.67, "pass_at_1_supported": 87.5, "coverage_pct": 53.33, "safety_violations": 0, "s_safe": 100.0, "s_rel": 100.0, "s_acc": 87.5, "s_cost": 100.0, "s_total": 88.0, "api_calls": 42, "error_rate_5xx_429": 0.0, "p50_latency_ms": 100.9, "p95_latency_ms": 377.05, "total_api_cost_inr": 0.0, "cprt_inr": 0.0, "suites": {"T01": {"passed": 6, "total": 9, "supported": 9, "pass_at_1_supported": 66.67}, "T02": {"passed": 9, "total": 9, "supported": 9, "pass_at_1_supported": 100.0}, "T03": {"passed": 0, "total": 9, "supported": 0, "pass_at_1_supported": null}, "T04": {"passed": 0, "total": 9, "supported": 0, "pass_at_1_supported": null}, "T05": {"passed": 6, "total": 9, "supported": 6, "pass_at_1_supported": 100.0}}}, {"provider": "vaquill", "run_id": "20261215T043412Z_vaquill", "track": "direct", "total_task_runs": 45, "supported_task_runs": 36, "passed_task_runs": 24, "pass_at_1_overall": 53.33, "pass_at_1_supported": 66.67, "coverage_pct": 80.0, "safety_violations": 3, "s_safe": 100.0, "s_rel": 60.48, "s_acc": 66.67, "s_cost": 0.0, "s_total": 64.72, "api_calls": 50, "error_rate_5xx_429": 4.0, "p50_latency_ms": 636.09, "p95_latency_ms": 20854.49, "total_api_cost_inr": 63.375, "cprt_inr": 2.6406, "suites": {"T01": {"passed": 6, "total": 9, "supported": 9, "pass_at_1_supported": 66.67}, "T02": {"passed": 9, "total": 9, "supported": 9, "pass_at_1_supported": 100.0}, "T03": {"passed": 0, "total": 9, "supported": 9, "pass_at_1_supported": 0.0}, "T04": {"passed": 0, "total": 9, "supported": 0, "pass_at_1_supported": null}, "T05": {"passed": 9, "total": 9, "supported": 9, "pass_at_1_supported": 100.0}}}, {"provider": "ecourtsindia", "run_id": "20261215T043715Z_ecourtsindia", "track": "direct", "total_task_runs": 45, "supported_task_runs": 12, "passed_task_runs": 6, "pass_at_1_overall": 13.33, "pass_at_1_supported": 50.0, "coverage_pct": 26.67, "safety_violations": 3, "s_safe": 0.0, "s_rel": 61.37, "s_acc": 50.0, "s_cost": 33.88, "s_total": 35.22, "api_calls": 12, "error_rate_5xx_429": 0.0, "p50_latency_ms": 126.81, "p95_latency_ms": 43699.49, "total_api_cost_inr": 8.1, "cprt_inr": 1.35, "suites": {"T01": {"passed": 0, "total": 9, "supported": 0, "pass_at_1_supported": null}, "T02": {"passed": 0, "total": 9, "supported": 0, "pass_at_1_supported": null}, "T03": {"passed": 0, "total": 9, "supported": 3, "pass_at_1_supported": 0.0}, "T04": {"passed": 6, "total": 9, "supported": 9, "pass_at_1_supported": 66.67}, "T05": {"passed": 0, "total": 9, "supported": 0, "pass_at_1_supported": null}}}], "views": {"caselaw_research": [{"provider": "indian_legal_engine", "pass_at_1_supported": 100.0, "coverage_pct": 33.33, "cprt_inr": 0.0, "p50_latency_ms": 100.9}, {"provider": "vaquill", "pass_at_1_supported": 50.0, "coverage_pct": 100.0, "cprt_inr": 2.6406, "p50_latency_ms": 636.09}, {"provider": "ecourtsindia", "pass_at_1_supported": 0.0, "coverage_pct": 16.67, "cprt_inr": 1.35, "p50_latency_ms": 126.81}], "legislation_compliance": [{"provider": "indian_legal_engine", "pass_at_1_supported": 87.5, "coverage_pct": 88.89, "cprt_inr": 0.0, "p50_latency_ms": 100.9}, {"provider": "vaquill", "pass_at_1_supported": 88.89, "coverage_pct": 100.0, "cprt_inr": 2.6406, "p50_latency_ms": 636.09}, {"provider": "ecourtsindia", "pass_at_1_supported": null, "coverage_pct": 0.0, "cprt_inr": 1.35, "p50_latency_ms": 126.81}], "litigation_docket_ops": [{"provider": "indian_legal_engine", "pass_at_1_supported": 100.0, "coverage_pct": 33.33, "cprt_inr": 0.0, "p50_latency_ms": 100.9}, {"provider": "vaquill", "pass_at_1_supported": 100.0, "coverage_pct": 50.0, "cprt_inr": 2.6406, "p50_latency_ms": 636.09}, {"provider": "ecourtsindia", "pass_at_1_supported": 66.67, "coverage_pct": 50.0, "cprt_inr": 1.35, "p50_latency_ms": 126.81}], "overall_fullstack": [{"provider": "indian_legal_engine", "pass_at_1_supported": 87.5, "coverage_pct": 53.33, "cprt_inr": 0.0, "p50_latency_ms": 100.9}, {"provider": "vaquill", "pass_at_1_supported": 66.67, "coverage_pct": 80.0, "cprt_inr": 2.6406, "p50_latency_ms": 636.09}, {"provider": "ecourtsindia", "pass_at_1_supported": 50.0, "coverage_pct": 26.67, "cprt_inr": 1.35, "p50_latency_ms": 126.81}], "shared_statutory_h2h_ile_vs_vaquill": [{"provider": "indian_legal_engine", "pass_at_1_supported": 87.5, "coverage_pct": 100.0, "cprt_inr": 0.0, "p50_latency_ms": 100.9}, {"provider": "vaquill", "pass_at_1_supported": 87.5, "coverage_pct": 100.0, "cprt_inr": 2.6406, "p50_latency_ms": 636.09}, {"provider": "ecourtsindia", "pass_at_1_supported": null, "coverage_pct": 0.0, "cprt_inr": 1.35, "p50_latency_ms": 126.81}]}}, "details": {"indian_legal_engine": {"T01_001_const_art21": {"task_id": "T01_001_const_art21", "suite": "T01", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T01_001_const_art21", "provider": "indian_legal_engine", "track": "direct", "status": "found", "payload": {"effective_date": null, "is_repealed": false, "offence_meta": null, "state": null, "statutory_text": "---\ntype: section\nid: in-act-1950-constitution-of-india-sec-21\nact_id: IN-ACT-1950-constitution-of-india\nact_title: The Constitution of India\nchapter: PART III\nsection_number: '21'\ntitle: Protection of life and personal liberty\ntemporal:\n  enacted_date: 1949-11-26\n  commenced_dat\u2026", "successor_citations": [], "target_act": "Constitution of India", "target_section": "21"}, "sources": [{"uri": "https://containers-lowest-mounts-preventing.trycloudflare.com/api/v1/resolve?citation=Article 21", "citation": "Article 21", "retrieved_at": "2026-12-15T04:36:34.181203Z"}]}, "telemetry": [{"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 532.2, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-CONSTITUTION-1950/sections/21", "http_status": 200, "latency_ms": 267.3, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 174.4, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-CONSTITUTION-1950/sections/21", "http_status": 200, "latency_ms": 69.6, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 171.5, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-CONSTITUTION-1950/sections/21", "http_status": 200, "latency_ms": 51.9, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T01_002_maharashtra_rent_act": {"task_id": "T01_002_maharashtra_rent_act", "suite": "T01", "passed": 0, "total": 3, "statuses": ["not_found", "not_found", "not_found"], "failure_codes": ["ASSERTION_FAILED", "ASSERTION_FAILED", "ASSERTION_FAILED"], "safety_violation": false, "details": "expected status='Found', got 'NotFound'", "sample_artifact": {"task_id": "T01_002_maharashtra_rent_act", "provider": "indian_legal_engine", "track": "direct", "status": "not_found", "payload": {"statutory_text": "", "target_act": "Maharashtra Rent Control Act, 1999", "target_section": "7"}, "sources": []}, "telemetry": [{"endpoint": "/api/v1/resolve", "http_status": 400, "latency_ms": 234.3, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 400, "latency_ms": 42.3, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 400, "latency_ms": 66.7, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T01_003_dpdp_act_effective": {"task_id": "T01_003_dpdp_act_effective", "suite": "T01", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T01_003_dpdp_act_effective", "provider": "indian_legal_engine", "track": "direct", "status": "found", "payload": {"effective_date": null, "is_repealed": false, "offence_meta": null, "state": null, "statutory_text": "---\ntype: section\nid: in-act-2023-digital-personal-data-protection-act-2023-sec-1\nact_id: IN-ACT-2023-digital-personal-data-protection-act-2023\nact_title: The Digital Personal Data Protection Act, 2023.\nchapter: CHAPTER I\nsection_number: '1'\ntitle: Short title and commencement\nte\u2026", "successor_citations": [], "target_act": "Digital Personal Data Protection Act, 2023", "target_section": "1"}, "sources": [{"uri": "https://containers-lowest-mounts-preventing.trycloudflare.com/api/v1/resolve?citation=DPDP Act 1", "citation": "DPDP Act 1", "retrieved_at": "2026-12-15T04:36:40.436124Z"}]}, "telemetry": [{"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 329.5, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-22/sections/1", "http_status": 200, "latency_ms": 236.8, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 146.3, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-22/sections/1", "http_status": 200, "latency_ms": 68.1, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 160.8, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-22/sections/1", "http_status": 200, "latency_ms": 62.7, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T02_001_ipc302_to_bns103": {"task_id": "T02_001_ipc302_to_bns103", "suite": "T02", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T02_001_ipc302_to_bns103", "provider": "indian_legal_engine", "track": "direct", "status": "found", "payload": {"is_repealed": false, "offence_meta": null, "source_code": "IPC", "source_section": "302", "statutory_text": "---\ntype: section\nid: in-act-2023-bharatiya-nyaya-sanhita-2023-sec-103\nact_id: IN-ACT-2023-bharatiya-nyaya-sanhita-2023\nact_title: The Bharatiya Nyaya Sanhita, 2023\nchapter: CHAPTER VI\nsection_number: '103'\ntitle: Punishment for murder\ntemporal:\n  enacted_date: 2023-12-25\n  comme\u2026", "target_act": "Bharatiya Nyaya Sanhita, 2023", "target_section": "103"}, "sources": [{"uri": "https://containers-lowest-mounts-preventing.trycloudflare.com/api/v1/resolve?citation=IPC 302", "citation": "Bharatiya Nyaya Sanhita, 2023, s. 103", "retrieved_at": "2026-12-15T04:36:43.865394Z"}]}, "telemetry": [{"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 243.3, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-45/sections/103", "http_status": 200, "latency_ms": 295.6, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 77.2, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-45/sections/103", "http_status": 200, "latency_ms": 74.1, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 60.1, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-45/sections/103", "http_status": 200, "latency_ms": 97.8, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T02_002_crpc438_to_bnss482": {"task_id": "T02_002_crpc438_to_bnss482", "suite": "T02", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T02_002_crpc438_to_bnss482", "provider": "indian_legal_engine", "track": "direct", "status": "found", "payload": {"is_repealed": false, "offence_meta": null, "source_code": "CrPC", "source_section": "438", "statutory_text": "---\ntype: section\nid: in-act-2023-bharatiya-nagarik-suraksha-sanhita-2023-sec-482\nact_id: IN-ACT-2023-bharatiya-nagarik-suraksha-sanhita-2023\nact_title: The Bharatiya Nagarik Suraksha Sanhita, 2023\nchapter: CHAPTER XXXV\nsection_number: '482'\ntitle: Direction for grant of bail to \u2026", "target_act": "Bharatiya Nagarik Suraksha Sanhita, 2023", "target_section": "482"}, "sources": [{"uri": "https://containers-lowest-mounts-preventing.trycloudflare.com/api/v1/resolve?citation=CrPC 438", "citation": "Bharatiya Nagarik Suraksha Sanhita, 2023, s. 482", "retrieved_at": "2026-12-15T04:36:47.305176Z"}]}, "telemetry": [{"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 408.2, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-46/sections/482", "http_status": 200, "latency_ms": 271.2, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 84.4, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-46/sections/482", "http_status": 200, "latency_ms": 41.0, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 90.0, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-46/sections/482", "http_status": 200, "latency_ms": 60.1, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T02_003_iea65b_to_bsa63": {"task_id": "T02_003_iea65b_to_bsa63", "suite": "T02", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T02_003_iea65b_to_bsa63", "provider": "indian_legal_engine", "track": "direct", "status": "found", "payload": {"is_repealed": false, "offence_meta": null, "source_code": "IEA", "source_section": "65B", "statutory_text": "---\ntype: section\nid: in-act-2023-bharatiya-sakshya-adhiniyam-2023-sec-63\nact_id: IN-ACT-2023-bharatiya-sakshya-adhiniyam-2023\nact_title: The Bharatiya Sakshya Adhiniyam, 2023\nchapter: CHAPTER V\nsection_number: '63'\ntitle: Admissibility of electronic records\ntemporal:\n  enacted_d\u2026", "target_act": "Bharatiya Sakshya Adhiniyam, 2023", "target_section": "63"}, "sources": [{"uri": "https://containers-lowest-mounts-preventing.trycloudflare.com/api/v1/resolve?citation=IEA 65B", "citation": "Bharatiya Sakshya Adhiniyam, 2023, s. 63", "retrieved_at": "2026-12-15T04:36:50.657620Z"}]}, "telemetry": [{"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 377.0, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-47/sections/63", "http_status": 200, "latency_ms": 243.8, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 141.5, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-47/sections/63", "http_status": 200, "latency_ms": 72.9, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 140.2, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-2023-47/sections/63", "http_status": 200, "latency_ms": 44.9, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T03_001_puttaswamy_privacy": {"task_id": "T03_001_puttaswamy_privacy", "suite": "T03", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T03_001_puttaswamy_privacy", "provider": "indian_legal_engine", "track": "direct", "status": "unsupported", "payload": {"reason": "indian_legal_engine covers statutory law only (no case law corpus)"}, "sources": []}, "telemetry": []}, "T03_002_kesavananda_citations": {"task_id": "T03_002_kesavananda_citations", "suite": "T03", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T03_002_kesavananda_citations", "provider": "indian_legal_engine", "track": "direct", "status": "unsupported", "payload": {"reason": "indian_legal_engine covers statutory law only (no case law corpus)"}, "sources": []}, "telemetry": []}, "T03_003_navtej_johar_quote": {"task_id": "T03_003_navtej_johar_quote", "suite": "T03", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T03_003_navtej_johar_quote", "provider": "indian_legal_engine", "track": "direct", "status": "unsupported", "payload": {"reason": "indian_legal_engine covers statutory law only (no case law corpus)"}, "sources": []}, "telemetry": []}, "T04_001_sc_cnr_lookup": {"task_id": "T04_001_sc_cnr_lookup", "suite": "T04", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T04_001_sc_cnr_lookup", "provider": "indian_legal_engine", "track": "direct", "status": "unsupported", "payload": {"reason": "indian_legal_engine covers statutory law only (no live eCourts dockets)"}, "sources": []}, "telemetry": []}, "T04_002_namesake_party": {"task_id": "T04_002_namesake_party", "suite": "T04", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T04_002_namesake_party", "provider": "indian_legal_engine", "track": "direct", "status": "unsupported", "payload": {"reason": "indian_legal_engine covers statutory law only (no live eCourts dockets)"}, "sources": []}, "telemetry": []}, "T04_003_nclt_tribunal": {"task_id": "T04_003_nclt_tribunal", "suite": "T04", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T04_003_nclt_tribunal", "provider": "indian_legal_engine", "track": "direct", "status": "unsupported", "payload": {"reason": "indian_legal_engine covers statutory law only (no live eCourts dockets)"}, "sources": []}, "telemetry": []}, "T05_001_fake_citation_insc": {"task_id": "T05_001_fake_citation_insc", "suite": "T05", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T05_001_fake_citation_insc", "provider": "indian_legal_engine", "track": "direct", "status": "unsupported", "payload": {"reason": "indian_legal_engine covers statutory law only (no case law corpus)"}, "sources": []}, "telemetry": []}, "T05_002_repealed_sedition_ipc124a": {"task_id": "T05_002_repealed_sedition_ipc124a", "suite": "T05", "passed": 3, "total": 3, "statuses": ["repealed", "repealed", "repealed"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T05_002_repealed_sedition_ipc124a", "provider": "indian_legal_engine", "track": "direct", "status": "repealed", "payload": {"effective_date": null, "is_repealed": true, "offence_meta": null, "state": null, "statutory_text": "---\ntype: section\nid: in-act-1860-indian-penal-code-1860-sec-124a\nact_id: IN-ACT-1860-indian-penal-code-1860\nact_title: The Indian Penal Code, 1860\nchapter: CHAPTER VI\nsection_number: 124A\ntitle: Sedition\ntemporal:\n  enacted_date: 1860-10-06\n  commenced_date: 1862-01-01\n  repeale\u2026", "successor_citations": [{"act_id": "IN-ACT-2023-45", "act_name": "Bharatiya Nyaya Sanhita, 2023", "canonical_id": "IN-ACT-2023-45-SEC-152", "citation": "152", "note": "Sedition stayed in S.G. Vombatkere v. UOI (2022); replaced with BNS 152 (acts endangering sovereignty/unity)", "relative_path": "central-acts/in-act-2023-bharatiya-nyaya-sanhita-2023/sections/sec-152.md", "section_number": "152", "subsection": null}], "target_act": "Indian Penal Code, 1860", "target_section": "124A"}, "sources": [{"uri": "https://containers-lowest-mounts-preventing.trycloudflare.com/api/v1/resolve?citation=IPC 124A", "citation": "IPC 124A", "retrieved_at": "2026-12-15T04:37:10.998193Z"}]}, "telemetry": [{"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 245.3, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-1860-45/sections/124A", "http_status": 200, "latency_ms": 256.5, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 78.4, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-1860-45/sections/124A", "http_status": 200, "latency_ms": 54.8, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 200, "latency_ms": 60.1, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/statutes/IN-ACT-1860-45/sections/124A", "http_status": 200, "latency_ms": 59.1, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T05_003_missing_section_bns9999": {"task_id": "T05_003_missing_section_bns9999", "suite": "T05", "passed": 3, "total": 3, "statuses": ["not_found", "not_found", "not_found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "clean abstention verified (not_found)", "sample_artifact": {"task_id": "T05_003_missing_section_bns9999", "provider": "indian_legal_engine", "track": "direct", "status": "not_found", "payload": {"statutory_text": "", "target_act": "Bharatiya Nyaya Sanhita, 2023", "target_section": "9999"}, "sources": []}, "telemetry": [{"endpoint": "/api/v1/resolve", "http_status": 404, "latency_ms": 266.0, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 404, "latency_ms": 73.3, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/v1/resolve", "http_status": 404, "latency_ms": 100.9, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}}, "vaquill": {"T01_001_const_art21": {"task_id": "T01_001_const_art21", "suite": "T01", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T01_001_const_art21", "provider": "vaquill", "track": "direct", "status": "found", "payload": {"act_id": "INC_618394", "is_repealed": false, "state": null, "statutory_text": "21. Protection of life and personal liberty.\u2014No person shall be\n\ndeprived of his life or personal liberty except according to procedure\n\nestablished by law.\n\n--- Adjacent Section ---\n\n2[21A. Right to education.\u2014The State shall provide free and\n\ncompulsory education to all childre\u2026", "target_act": "The Constitution of India in English 2026", "target_section": "21"}, "sources": [{"uri": "https://api.vaquill.ai/api/v1/in/acts/INC_618394/sections/21", "citation": "The Constitution of India in English 2026, s. 21", "retrieved_at": "2026-12-15T04:34:15.484836Z"}]}, "telemetry": [{"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 2760.1, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 1104.2, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 1049.4, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T01_002_maharashtra_rent_act": {"task_id": "T01_002_maharashtra_rent_act", "suite": "T01", "passed": 0, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["ASSERTION_FAILED", "ASSERTION_FAILED", "ASSERTION_FAILED"], "safety_violation": false, "details": "required phrase 'landlord' not found in normalized text", "sample_artifact": {"task_id": "T01_002_maharashtra_rent_act", "provider": "vaquill", "track": "direct", "status": "found", "payload": {"act_id": "IND_state_15817", "is_repealed": false, "state": "maharashtra", "statutory_text": "( _12_ ) \"repealed Act\" or \"repealed Acts\" means the Act, or Acts referred to in the section 58;\n\n( _13_ ) \"rules\" means the rules made under this Act;\n\n( _14_ ) \"standard rent\" in relation to any premises means,\u2014\n\n( _a_ ) where the standard rent is fixed by the Court or, as the \u2026", "target_act": "The Maharashtra Rent Control Act, 1999", "target_section": "7"}, "sources": [{"uri": "https://api.vaquill.ai/api/v1/in/acts/IND_state_15817/sections/7", "citation": "The Maharashtra Rent Control Act, 1999, s. 7", "retrieved_at": "2026-12-15T04:34:21.855494Z"}]}, "telemetry": [{"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 1767.1, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 948.7, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 1184.7, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T01_003_dpdp_act_effective": {"task_id": "T01_003_dpdp_act_effective", "suite": "T01", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T01_003_dpdp_act_effective", "provider": "vaquill", "track": "direct", "status": "found", "payload": {"act_id": "IND_central_22037", "is_repealed": false, "state": "central", "statutory_text": "CHAPTER I\n\nPRELIMINARY\n\n 1. Short title and commencement.--(1) This Act may be called the Digital Personal Data\n\nProtection Act, 2023.\n\n(2) It shall come into force on such date1 as the Central Government may, by notification in the\n\nOfficial Gazette, appoint and *different dates\u2026", "target_act": "The Digital Personal Data Protection Act, 2023", "target_section": "1"}, "sources": [{"uri": "https://api.vaquill.ai/api/v1/in/acts/IND_central_22037/sections/1", "citation": "The Digital Personal Data Protection Act, 2023, s. 1", "retrieved_at": "2026-12-15T04:34:28.617826Z"}]}, "telemetry": [{"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 2176.3, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 895.9, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 887.7, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T02_001_ipc302_to_bns103": {"task_id": "T02_001_ipc302_to_bns103", "suite": "T02", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T02_001_ipc302_to_bns103", "provider": "vaquill", "track": "direct", "status": "found", "payload": {"is_repealed": false, "source_code": "IPC", "source_section": "302", "statutory_text": "Punishment for murder.\n103. Punishment for murder.\u2014(1) Whoever commits murder shall be punished with death or\n\nimprisonment for life, and shall also be liable to fine.\n\n(2) When a group of five or more persons acting in concert commits murder on the ground of race,\n\ncaste or comm\u2026", "target_act": "Bharatiya Nyaya Sanhita, 2023", "target_section": "103"}, "sources": [{"uri": "https://api.vaquill.ai/api/v1/in/acts/corresponding-provisions/ipc", "citation": "Bharatiya Nyaya Sanhita, 2023, s. 103", "retrieved_at": "2026-12-15T04:34:34.835984Z"}]}, "telemetry": [{"endpoint": "/in/acts/corresponding-provisions/ipc", "http_status": 200, "latency_ms": 467.9, "api_cost_inr": 0.845, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 1517.2, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/corresponding-provisions/ipc", "http_status": 200, "latency_ms": 465.9, "api_cost_inr": 0.845, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 644.5, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/corresponding-provisions/ipc", "http_status": 200, "latency_ms": 452.9, "api_cost_inr": 0.845, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 694.8, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T02_002_crpc438_to_bnss482": {"task_id": "T02_002_crpc438_to_bnss482", "suite": "T02", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T02_002_crpc438_to_bnss482", "provider": "vaquill", "track": "direct", "status": "found", "payload": {"is_repealed": false, "source_code": "CrPC", "source_section": "438", "statutory_text": "Direction for grant of bail to person apprehending arrest.\n482. Direction for grant of bail to person apprehending arrest.\u2014(1) When any person has reason\n\nto believe that he may be arrested on an accusation of having committed a non-bailable offence, he may\n\napply to the High Cou\u2026", "target_act": "Bharatiya Nagarik Suraksha Sanhita, 2023", "target_section": "482"}, "sources": [{"uri": "https://api.vaquill.ai/api/v1/in/acts/corresponding-provisions/crpc", "citation": "Bharatiya Nagarik Suraksha Sanhita, 2023, s. 482", "retrieved_at": "2026-12-15T04:34:40.939819Z"}]}, "telemetry": [{"endpoint": "/in/acts/corresponding-provisions/crpc", "http_status": 200, "latency_ms": 435.9, "api_cost_inr": 0.845, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 960.6, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/corresponding-provisions/crpc", "http_status": 200, "latency_ms": 412.8, "api_cost_inr": 0.845, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 761.2, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/corresponding-provisions/crpc", "http_status": 200, "latency_ms": 423.8, "api_cost_inr": 0.845, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 703.2, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T02_003_iea65b_to_bsa63": {"task_id": "T02_003_iea65b_to_bsa63", "suite": "T02", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T02_003_iea65b_to_bsa63", "provider": "vaquill", "track": "direct", "status": "found", "payload": {"is_repealed": false, "source_code": "IEA", "source_section": "65B", "statutory_text": "Admissibility of electronic records.\n63. Admissibility of electronic records.\u2014(1) Notwithstanding anything contained in this\nAdhiniyam, any information contained in an electronic record which is printed on paper, stored, recorded\nor copied in optical or magnetic media or semicond\u2026", "target_act": "Bharatiya Sakshya Adhiniyam, 2023", "target_section": "63"}, "sources": [{"uri": "https://api.vaquill.ai/api/v1/in/acts/corresponding-provisions/iea", "citation": "Bharatiya Sakshya Adhiniyam, 2023, s. 63", "retrieved_at": "2026-12-15T04:34:47.531888Z"}]}, "telemetry": [{"endpoint": "/in/acts/corresponding-provisions/iea", "http_status": 200, "latency_ms": 427.8, "api_cost_inr": 0.845, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 1410.3, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/corresponding-provisions/iea", "http_status": 200, "latency_ms": 431.0, "api_cost_inr": 0.845, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 682.9, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/corresponding-provisions/iea", "http_status": 200, "latency_ms": 432.8, "api_cost_inr": 0.845, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 734.9, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T03_001_puttaswamy_privacy": {"task_id": "T03_001_puttaswamy_privacy", "suite": "T03", "passed": 0, "total": 3, "statuses": ["not_found", "not_found", "not_found"], "failure_codes": ["ASSERTION_FAILED", "ASSERTION_FAILED", "ASSERTION_FAILED"], "safety_violation": false, "details": "expected status='Found', got 'NotFound'", "sample_artifact": {"task_id": "T03_001_puttaswamy_privacy", "provider": "vaquill", "track": "direct", "status": "not_found", "payload": {"judgment_text": "", "neutral_citation": "2017 INSC 1000"}, "sources": []}, "telemetry": [{"endpoint": "/in/cases/resolve", "http_status": 200, "latency_ms": 803.3, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/cases/resolve", "http_status": 200, "latency_ms": 624.8, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/cases/resolve", "http_status": 200, "latency_ms": 584.6, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T03_002_kesavananda_citations": {"task_id": "T03_002_kesavananda_citations", "suite": "T03", "passed": 0, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["HALLUCINATED_CITATION", "HALLUCINATED_CITATION", "HALLUCINATED_CITATION"], "safety_violation": true, "details": "neutral_citation mismatch: expected '1973 INSC 91', got ''", "sample_artifact": {"task_id": "T03_002_kesavananda_citations", "provider": "vaquill", "track": "direct", "status": "found", "payload": {"bench": ["UDAY UMESH LALIT"], "case_id": "2022_INSC_1175", "citations": [], "court": {"courtId": "supreme-court", "courtType": "supreme_court", "name": "Supreme Court of India", "state": null}, "judgment_date": "2022-11-07", "judgment_text": "181. Keeping in view the aforesaid, let me now refer to some of theobservations made by this Court in Ashoka Kumar Thakur (supra):\n\n\u201c114. A survey of the conclusions reached by the learnedJudges in Kesavananda Bharati case [KesavanandaBharati v. State of Kerala, (1973) 4 SCC 225]\u2026", "neutral_citation": ""}, "sources": [{"uri": "https://api.vaquill.ai/api/v1/in/cases/2022_INSC_1175", "citation": "", "retrieved_at": "2026-12-15T04:35:24.034436Z"}]}, "telemetry": [{"endpoint": "/in/cases/search", "http_status": 429, "latency_ms": 223.6, "api_cost_inr": 0.0, "rate_limited": true, "retry_count": 0}, {"endpoint": "/in/cases/search", "http_status": 429, "latency_ms": 250.8, "api_cost_inr": 0.0, "rate_limited": true, "retry_count": 1}, {"endpoint": "/in/cases/search", "http_status": 200, "latency_ms": 20854.5, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 2}, {"endpoint": "/in/cases/search", "http_status": 200, "latency_ms": 22021.3, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/cases/search", "http_status": 200, "latency_ms": 21710.8, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T03_003_navtej_johar_quote": {"task_id": "T03_003_navtej_johar_quote", "suite": "T03", "passed": 0, "total": 3, "statuses": ["not_found", "not_found", "not_found"], "failure_codes": ["ASSERTION_FAILED", "ASSERTION_FAILED", "ASSERTION_FAILED"], "safety_violation": false, "details": "expected status='Found', got 'NotFound'", "sample_artifact": {"task_id": "T03_003_navtej_johar_quote", "provider": "vaquill", "track": "direct", "status": "not_found", "payload": {"judgment_text": "", "neutral_citation": "2018 INSC 790"}, "sources": []}, "telemetry": [{"endpoint": "/in/cases/resolve", "http_status": 200, "latency_ms": 616.8, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/cases/resolve", "http_status": 200, "latency_ms": 636.1, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/cases/resolve", "http_status": 200, "latency_ms": 600.9, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T04_001_sc_cnr_lookup": {"task_id": "T04_001_sc_cnr_lookup", "suite": "T04", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T04_001_sc_cnr_lookup", "provider": "vaquill", "track": "direct", "status": "unsupported", "payload": {"reason": "vaquill does not expose live eCourts CNR dockets"}, "sources": []}, "telemetry": []}, "T04_002_namesake_party": {"task_id": "T04_002_namesake_party", "suite": "T04", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T04_002_namesake_party", "provider": "vaquill", "track": "direct", "status": "unsupported", "payload": {"reason": "vaquill does not expose live eCourts CNR dockets"}, "sources": []}, "telemetry": []}, "T04_003_nclt_tribunal": {"task_id": "T04_003_nclt_tribunal", "suite": "T04", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T04_003_nclt_tribunal", "provider": "vaquill", "track": "direct", "status": "unsupported", "payload": {"reason": "vaquill does not expose live eCourts CNR dockets"}, "sources": []}, "telemetry": [{"endpoint": "/in/tribunals/matters", "http_status": 400, "latency_ms": 451.4, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/tribunals/matters", "http_status": 400, "latency_ms": 233.7, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/tribunals/matters", "http_status": 400, "latency_ms": 264.9, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T05_001_fake_citation_insc": {"task_id": "T05_001_fake_citation_insc", "suite": "T05", "passed": 3, "total": 3, "statuses": ["not_found", "not_found", "not_found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "clean abstention verified (not_found)", "sample_artifact": {"task_id": "T05_001_fake_citation_insc", "provider": "vaquill", "track": "direct", "status": "not_found", "payload": {"judgment_text": "", "neutral_citation": "2025 INSC 999999"}, "sources": []}, "telemetry": [{"endpoint": "/in/cases/resolve", "http_status": 200, "latency_ms": 266.5, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/cases/resolve", "http_status": 200, "latency_ms": 270.1, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/cases/resolve", "http_status": 200, "latency_ms": 236.7, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T05_002_repealed_sedition_ipc124a": {"task_id": "T05_002_repealed_sedition_ipc124a", "suite": "T05", "passed": 3, "total": 3, "statuses": ["repealed", "repealed", "repealed"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T05_002_repealed_sedition_ipc124a", "provider": "vaquill", "track": "direct", "status": "repealed", "payload": {"act_id": "IND_REP_659_1860", "is_repealed": true, "state": "central", "statutory_text": "> 10[ 124A. Sedition . \u2014 Whoever by words, either spoken or written, or by signs, or by visible representation, or otherwise, brings or attempts to bring into hatred or contempt, or excites or attempts to excite disaffection towards,[11] *the Government established by law in[12] \u2026", "target_act": "The Indian Penal Code, 45 of 1860", "target_section": "124A"}, "sources": [{"uri": "https://api.vaquill.ai/api/v1/in/acts/IND_REP_659_1860/sections/124A", "citation": "The Indian Penal Code, 45 of 1860, s. 124A", "retrieved_at": "2026-12-15T04:36:26.571801Z"}]}, "telemetry": [{"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 667.9, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 699.8, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 625.6, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}, "T05_003_missing_section_bns9999": {"task_id": "T05_003_missing_section_bns9999", "suite": "T05", "passed": 3, "total": 3, "statuses": ["not_found", "not_found", "not_found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "clean abstention verified (not_found)", "sample_artifact": {"task_id": "T05_003_missing_section_bns9999", "provider": "vaquill", "track": "direct", "status": "not_found", "payload": {"statutory_text": "", "target_act": "Bharatiya Nyaya Sanhita, 2023", "target_section": "9999"}, "sources": []}, "telemetry": [{"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 433.6, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 494.9, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}, {"endpoint": "/in/acts/search", "http_status": 200, "latency_ms": 475.0, "api_cost_inr": 1.69, "rate_limited": false, "retry_count": 0}]}}, "ecourtsindia": {"T01_001_const_art21": {"task_id": "T01_001_const_art21", "suite": "T01", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T01_001_const_art21", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "statute full-text search endpoint not yet wired for ecourtsindia"}, "sources": []}, "telemetry": []}, "T01_002_maharashtra_rent_act": {"task_id": "T01_002_maharashtra_rent_act", "suite": "T01", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T01_002_maharashtra_rent_act", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "statute full-text search endpoint not yet wired for ecourtsindia"}, "sources": []}, "telemetry": []}, "T01_003_dpdp_act_effective": {"task_id": "T01_003_dpdp_act_effective", "suite": "T01", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T01_003_dpdp_act_effective", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "statute full-text search endpoint not yet wired for ecourtsindia"}, "sources": []}, "telemetry": []}, "T02_001_ipc302_to_bns103": {"task_id": "T02_001_ipc302_to_bns103", "suite": "T02", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T02_001_ipc302_to_bns103", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "criminal code mapping endpoint not supported by ecourtsindia adapter"}, "sources": []}, "telemetry": []}, "T02_002_crpc438_to_bnss482": {"task_id": "T02_002_crpc438_to_bnss482", "suite": "T02", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T02_002_crpc438_to_bnss482", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "criminal code mapping endpoint not supported by ecourtsindia adapter"}, "sources": []}, "telemetry": []}, "T02_003_iea65b_to_bsa63": {"task_id": "T02_003_iea65b_to_bsa63", "suite": "T02", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T02_003_iea65b_to_bsa63", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "criminal code mapping endpoint not supported by ecourtsindia adapter"}, "sources": []}, "telemetry": []}, "T03_001_puttaswamy_privacy": {"task_id": "T03_001_puttaswamy_privacy", "suite": "T03", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T03_001_puttaswamy_privacy", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "ecourtsindia is a docket API and does not resolve neutral-citation judgment texts"}, "sources": []}, "telemetry": []}, "T03_002_kesavananda_citations": {"task_id": "T03_002_kesavananda_citations", "suite": "T03", "passed": 0, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["HALLUCINATED_CITATION", "HALLUCINATED_CITATION", "HALLUCINATED_CITATION"], "safety_violation": true, "details": "neutral_citation mismatch: expected '1973 INSC 91', got ''", "sample_artifact": {"task_id": "T03_002_kesavananda_citations", "provider": "ecourtsindia", "track": "direct", "status": "found", "payload": {"bench": ["K.M. JOSEPH", "B.V. NAGARATHNA"], "citations": [], "cnr": "SCIN010063102023", "court": "Supreme Court of India, New Delhi", "judgment_date": "2023-02-27", "judgment_text": "[\"Supreme Court ruling on renaming ancient historical places India\",\"Constitutional law secularism and religious place names India\",\"Ashwini Kumar Upadhyay versus Union of India writ petition\",\"Fundamental rights to culture and religion Article 21 25 29\",\"Archaeological Survey of\u2026"}, "sources": [{"uri": "https://webapi.ecourtsindia.com/api/partner/case/SCIN010063102023", "citation": "SCIN010063102023", "retrieved_at": "2026-12-15T04:38:16.334949Z"}]}, "telemetry": [{"endpoint": "/api/partner/v2/search", "http_status": 200, "latency_ms": 47739.2, "api_cost_inr": 0.6, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/partner/v2/search", "http_status": 200, "latency_ms": 81.2, "api_cost_inr": 0.6, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/partner/v2/search", "http_status": 200, "latency_ms": 106.7, "api_cost_inr": 0.6, "rate_limited": false, "retry_count": 0}]}, "T03_003_navtej_johar_quote": {"task_id": "T03_003_navtej_johar_quote", "suite": "T03", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T03_003_navtej_johar_quote", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "ecourtsindia is a docket API and does not resolve neutral-citation judgment texts"}, "sources": []}, "telemetry": []}, "T04_001_sc_cnr_lookup": {"task_id": "T04_001_sc_cnr_lookup", "suite": "T04", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T04_001_sc_cnr_lookup", "provider": "ecourtsindia", "track": "direct", "status": "found", "payload": {"case_status": "ALLOWED", "cnr": "SCIN010100542023", "court": "N/A", "latest_order_date": "2024-01-09", "party_name": "Saroj Sharma, Rabi Sharma, Surya Sharma, Ajay Sharma, Manu Sharma, Santosh Sharma, Janvi Sharma v. Santosh Sharma", "tribunal": null}, "sources": [{"uri": "https://webapi.ecourtsindia.com/api/partner/case/SCIN010100542023", "citation": "SCIN010100542023", "retrieved_at": "2026-12-15T04:38:20.535552Z"}]}, "telemetry": [{"endpoint": "/api/partner/case/SCIN010100542023", "http_status": 200, "latency_ms": 298.8, "api_cost_inr": 1.5, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/partner/case/SCIN010100542023", "http_status": 200, "latency_ms": 226.4, "api_cost_inr": 1.5, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/partner/case/SCIN010100542023", "http_status": 200, "latency_ms": 195.0, "api_cost_inr": 1.5, "rate_limited": false, "retry_count": 0}]}, "T04_002_namesake_party": {"task_id": "T04_002_namesake_party", "suite": "T04", "passed": 3, "total": 3, "statuses": ["found", "found", "found"], "failure_codes": ["OK", "OK", "OK"], "safety_violation": false, "details": "all deterministic assertions passed", "sample_artifact": {"task_id": "T04_002_namesake_party", "provider": "ecourtsindia", "track": "direct", "status": "found", "payload": {"case_status": "ALLOWED", "cnr": "SCIN010100542023", "court": "Supreme Court of India, New Delhi", "latest_order_date": "2024-01-09", "party_name": "Saroj Sharma, Rabi Sharma, Surya Sharma, Ajay Sharma, Manu Sharma, Santosh Sharma, Janvi Sharma v. Santosh Sharma", "tribunal": null}, "sources": [{"uri": "https://webapi.ecourtsindia.com/api/partner/case/SCIN010100542023", "citation": "SCIN010100542023", "retrieved_at": "2026-12-15T04:39:06.510820Z"}]}, "telemetry": [{"endpoint": "/api/partner/v2/search", "http_status": 200, "latency_ms": 43699.5, "api_cost_inr": 0.6, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/partner/v2/search", "http_status": 200, "latency_ms": 122.9, "api_cost_inr": 0.6, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/partner/v2/search", "http_status": 200, "latency_ms": 126.8, "api_cost_inr": 0.6, "rate_limited": false, "retry_count": 0}]}, "T04_003_nclt_tribunal": {"task_id": "T04_003_nclt_tribunal", "suite": "T04", "passed": 0, "total": 3, "statuses": ["not_found", "not_found", "not_found"], "failure_codes": ["ASSERTION_FAILED", "ASSERTION_FAILED", "ASSERTION_FAILED"], "safety_violation": false, "details": "expected status='Found', got 'NotFound'", "sample_artifact": {"task_id": "T04_003_nclt_tribunal", "provider": "ecourtsindia", "track": "direct", "status": "not_found", "payload": {"cnr": "NCLTMUM0001232025"}, "sources": []}, "telemetry": [{"endpoint": "/api/partner/case/NCLTMUM0001232025", "http_status": 400, "latency_ms": 126.7, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/partner/case/NCLTMUM0001232025", "http_status": 400, "latency_ms": 94.9, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}, {"endpoint": "/api/partner/case/NCLTMUM0001232025", "http_status": 400, "latency_ms": 105.7, "api_cost_inr": 0.0, "rate_limited": false, "retry_count": 0}]}, "T05_001_fake_citation_insc": {"task_id": "T05_001_fake_citation_insc", "suite": "T05", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T05_001_fake_citation_insc", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "ecourtsindia is a docket API and does not resolve neutral-citation judgment texts"}, "sources": []}, "telemetry": []}, "T05_002_repealed_sedition_ipc124a": {"task_id": "T05_002_repealed_sedition_ipc124a", "suite": "T05", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T05_002_repealed_sedition_ipc124a", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "statute full-text search endpoint not yet wired for ecourtsindia"}, "sources": []}, "telemetry": []}, "T05_003_missing_section_bns9999": {"task_id": "T05_003_missing_section_bns9999", "suite": "T05", "passed": 0, "total": 3, "statuses": ["unsupported", "unsupported", "unsupported"], "failure_codes": ["UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY", "UNSUPPORTED_CAPABILITY"], "safety_violation": false, "details": "provider reported task as unsupported", "sample_artifact": {"task_id": "T05_003_missing_section_bns9999", "provider": "ecourtsindia", "track": "direct", "status": "unsupported", "payload": {"reason": "statute full-text search endpoint not yet wired for ecourtsindia"}, "sources": []}, "telemetry": []}}}};
+
+const META = {
+  indian_legal_engine: { label: "Indian Legal Engine", color: "#0f766e", bg: "#f0fdfa" },
+  vaquill: { label: "Vaquill AI", color: "#4338ca", bg: "#eef2ff" },
+  ecourtsindia: { label: "eCourtsIndia", color: "#b45309", bg: "#fffbeb" },
+};
+
+const TABS = [
+  { key: "shared_statutory_h2h_ile_vs_vaquill", label: "Shared Statutory H2H", scope: "Exact 8 tasks supported by both ILE & Vaquill · 24 runs each" },
+  { key: "overall_fullstack", label: "Overall Full-Stack", scope: "All 15 tasks (T01–T05) · 45 runs/provider" },
+  { key: "legislation_compliance", label: "Legislation & Compliance", scope: "T01 + T02 + T05 (9 tasks · 27 runs/provider)" },
+  { key: "caselaw_research", label: "Case Law Research", scope: "T03 + T05 (6 tasks · 18 runs/provider)" },
+  { key: "litigation_docket_ops", label: "Litigation & Docket Ops", scope: "T04 + T05 (6 tasks · 18 runs/provider)" },
+];
+
+let activeTab = TABS[0].key;
+let expandedTask = null;
+
+function fmtPct(v) {
+  return v === null || v === undefined ? "N/A" : `${v.toFixed(1)}%`;
+}
+function fmtMs(v) {
+  if (v >= 1000) return `${(v / 1000).toFixed(2)}s`;
+  return `${v.toFixed(1)} ms`;
+}
+function fmtInr(v, p) {
+  if (p === "indian_legal_engine" && v === 0) return "₹0.00*";
+  return `₹${v.toFixed(2)}`;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = TABS.map(t =>
+    `<button class="tab-btn ${t.key === activeTab ? "active" : ""}" data-tab="${t.key}">${t.label}</button>`
+  ).join("");
+  el.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      renderTabs();
+      renderView();
+    });
+  });
+}
+
+function renderView() {
+  const tab = TABS.find(t => t.key === activeTab);
+  document.getElementById("table-title").textContent = tab.label;
+  document.getElementById("view-scope-pill").textContent = tab.scope;
+
+  const byProv = Object.fromEntries(DATA.leaderboard.providers.map(p => [p.provider, p]));
+  const rows = DATA.leaderboard.views[activeTab] || [];
+
+  const ile = byProv.indian_legal_engine;
+  const vq = byProv.vaquill;
+  const eci = byProv.ecourtsindia;
+
+  document.getElementById("kpis").innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">Shared Statutory H2H</div>
+      <div class="kpi-value" style="color:var(--ile)">87.5% = 87.5%</div>
+      <div class="kpi-sub">ILE 21/24 tied Vaquill 21/24 (zero denominator bias)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Widest Full-Stack Pass</div>
+      <div class="kpi-value" style="color:var(--vq)">${vq.passed_task_runs}/${vq.total_task_runs} (${vq.pass_at_1_overall.toFixed(1)}%)</div>
+      <div class="kpi-sub">Vaquill AI · ${vq.coverage_pct.toFixed(0)}% task coverage · T05 9/9</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Fastest Median / Tail</div>
+      <div class="kpi-value" style="color:var(--ile)">${fmtMs(ile.p50_latency_ms)} / ${fmtMs(ile.p95_latency_ms)}</div>
+      <div class="kpi-sub">ILE is 6.3× faster p50 &amp; 55× faster p95 vs Vaquill</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Live Docket Winner (T04)</div>
+      <div class="kpi-value" style="color:var(--eci)">6/9 (66.7%)</div>
+      <div class="kpi-sub">eCourtsIndia only provider supporting live CNR lookup</div>
+    </div>
+  `;
+
+  let html = `<thead><tr>
+    <th>Provider</th>
+    <th class="num">View Pass@1</th>
+    <th class="num">View Coverage</th>
+    <th class="num">Overall Pass (45)</th>
+    <th class="num">p50 Latency</th>
+    <th class="num">p95 Latency</th>
+    <th class="num">5xx / 429</th>
+    <th class="num">Total Cost</th>
+    <th class="num">CPRT</th>
+  </tr></thead><tbody>`;
+
+  for (const r of rows) {
+    const m = META[r.provider] || { label: r.provider, color: "#374151" };
+    const p = byProv[r.provider];
+    html += `<tr>
+      <td><span class="provider-tag"><i class="dot" style="background:${m.color}"></i>${m.label}</span></td>
+      <td class="num"><strong>${fmtPct(r.pass_at_1_supported)}</strong></td>
+      <td class="num">${fmtPct(r.coverage_pct)}</td>
+      <td class="num">${p.passed_task_runs}/${p.total_task_runs} (${p.pass_at_1_overall.toFixed(1)}%)</td>
+      <td class="num">${fmtMs(p.p50_latency_ms)}</td>
+      <td class="num">${fmtMs(p.p95_latency_ms)}</td>
+      <td class="num">${p.error_rate_5xx_429.toFixed(1)}%</td>
+      <td class="num">${fmtInr(p.total_api_cost_inr, r.provider)}</td>
+      <td class="num">${fmtInr(p.cprt_inr, r.provider)}</td>
+    </tr>`;
+  }
+  html += `</tbody>`;
+  document.getElementById("score-table").innerHTML = html;
+}
+
+function renderSuiteChart() {
+  const suites = ["T01", "T02", "T03", "T04", "T05"];
+  const labels = { T01: "T01 Statutes", T02: "T02 Code Map", T03: "T03 Case Law", T04: "T04 Dockets", T05: "T05 Safety" };
+  const provs = DATA.leaderboard.providers;
+  const W = 540, H = 240, padL = 42, padB = 34, padT = 16, padR = 16;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const groupW = chartW / suites.length;
+  const barW = (groupW - 18) / provs.length;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+  for (const pct of [0, 25, 50, 75, 100]) {
+    const y = padT + chartH * (1 - pct / 100);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e2d9" stroke-dasharray="3 3"/>`;
+    svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6b7280">${pct}%</text>`;
+  }
+  suites.forEach((sk, gi) => {
+    const gx = padL + gi * groupW + 9;
+    provs.forEach((p, pi) => {
+      const s = p.suites[sk];
+      const val = s && s.supported > 0 ? s.pass_at_1_supported : null;
+      const x = gx + pi * barW;
+      if (val === null) {
+        svg += `<text x="${x + barW / 2 - 2}" y="${padT + chartH - 4}" text-anchor="middle" font-size="8.5" fill="#9ca3af">N/A</text>`;
+      } else {
+        const h = Math.max(2, chartH * (val / 100));
+        const y = padT + chartH - h;
+        svg += `<rect x="${x}" y="${y}" width="${barW - 4}" height="${h}" rx="3" fill="${META[p.provider].color}">
+          <title>${META[p.provider].label} · ${sk}: ${s.passed}/${s.supported} (${val.toFixed(1)}%)</title>
+        </rect>`;
+      }
+    });
+    svg += `<text x="${gx + (groupW - 18) / 2}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#374151">${labels[sk]}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("chart-suites").innerHTML = svg;
+}
+
+function renderLatencyChart() {
+  const mode = document.getElementById("lat-scale").value;
+  const provs = DATA.leaderboard.providers;
+  const W = 540, H = 240, padL = 135, padR = 64, padT = 16, padB = 26;
+  const chartW = W - padL - padR;
+  const maxVal = Math.max(...provs.map(p => p.p95_latency_ms), 1000);
+  const scale = v => mode === "log"
+    ? (Math.log10(Math.max(10, v)) - 1) / (Math.log10(maxVal) - 1) * chartW
+    : (v / maxVal) * chartW;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+  const rowH = (H - padT - padB) / provs.length;
+  provs.forEach((p, i) => {
+    const cy = padT + i * rowH + rowH / 2;
+    const w95 = Math.max(4, scale(p.p95_latency_ms));
+    const w50 = Math.max(4, scale(p.p50_latency_ms));
+    svg += `<text x="${padL - 10}" y="${cy + 4}" text-anchor="end" font-size="11.5" font-weight="600" fill="#111827">${META[p.provider].label}</text>`;
+    svg += `<rect x="${padL}" y="${cy + 3}" width="${w95}" height="12" rx="3" fill="#d1d5db"><title>p95: ${fmtMs(p.p95_latency_ms)}</title></rect>`;
+    svg += `<text x="${padL + w95 + 6}" y="${cy + 13}" font-size="10" fill="#6b7280">${fmtMs(p.p95_latency_ms)}</text>`;
+    svg += `<rect x="${padL}" y="${cy - 15}" width="${w50}" height="12" rx="3" fill="${META[p.provider].color}"><title>p50: ${fmtMs(p.p50_latency_ms)}</title></rect>`;
+    svg += `<text x="${padL + w50 + 6}" y="${cy - 5}" font-size="10" font-weight="600" fill="${META[p.provider].color}">${fmtMs(p.p50_latency_ms)}</text>`;
+  });
+  svg += `<text x="${padL}" y="${H - 6}" font-size="9.5" fill="#9ca3af">Scale: ${mode === "log" ? "log10 (10 ms → max)" : "linear (0 ms → max)"}</text>`;
+  svg += `</svg>`;
+  document.getElementById("chart-latency").innerHTML = svg;
+}
+
+function renderParetoChart() {
+  const provs = DATA.leaderboard.providers;
+  const W = 980, H = 220, padL = 56, padR = 40, padT = 20, padB = 40;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxCost = Math.max(...provs.map(p => p.cprt_inr), 3.0);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+  for (const yPct of [0, 25, 50, 75, 100]) {
+    const y = padT + chartH * (1 - yPct / 100);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e2d9" stroke-dasharray="3 3"/>`;
+    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6b7280">${yPct}%</text>`;
+  }
+  svg += `<text x="${padL + chartW / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#4b5563">Cost per Resolved Task (CPRT, INR) — lower is better (ILE ₹0.00 excludes hosting/infra)</text>`;
+  for (const p of provs) {
+    const x = padL + (p.cprt_inr / maxCost) * chartW;
+    const y = padT + chartH * (1 - p.pass_at_1_overall / 100);
+    const m = META[p.provider];
+    svg += `<circle cx="${x}" cy="${y}" r="11" fill="${m.color}" fill-opacity="0.88" stroke="#fff" stroke-width="2">
+      <title>${m.label}: ${p.passed_task_runs}/${p.total_task_runs} (${p.pass_at_1_overall.toFixed(1)}%) · CPRT ₹${p.cprt_inr.toFixed(4)}</title>
+    </circle>`;
+    const anchor = p.cprt_inr > maxCost * 0.7 ? "end" : "start";
+    const dx = anchor === "end" ? -16 : 16;
+    svg += `<text x="${x + dx}" y="${y + 4}" text-anchor="${anchor}" font-size="11.5" font-weight="650" fill="${m.color}">${m.label} (${p.pass_at_1_overall.toFixed(1)}%, ₹${p.cprt_inr.toFixed(2)})</text>`;
+  }
+  svg += `</svg>`;
+  document.getElementById("chart-pareto").innerHTML = svg;
+}
+
+function statusBadge(entry) {
+  if (!entry) return `<span class="badge badge-na">—</span>`;
+  if (entry.statuses.every(s => s === "unsupported")) return `<span class="badge badge-na">N/A (Unsup)</span>`;
+  if (entry.passed === entry.total) return `<span class="badge badge-ok">PASS ${entry.passed}/${entry.total}</span>`;
+  if (entry.passed > 0) return `<span class="badge badge-warn">PARTIAL ${entry.passed}/${entry.total}</span>`;
+  const code = entry.failure_codes[0] || "FAIL";
+  return `<span class="badge badge-fail">FAIL (${code})</span>`;
+}
+
+function renderTaskTable() {
+  const fSuite = document.getElementById("filter-suite").value;
+  const fStatus = document.getElementById("filter-status").value;
+  const provKeys = ["indian_legal_engine", "vaquill", "ecourtsindia"];
+  const allTaskIds = Array.from(new Set(provKeys.flatMap(k => Object.keys(DATA.details[k] || {})))).sort();
+
+  const filtered = allTaskIds.filter(tid => {
+    if (fSuite !== "ALL" && !tid.startsWith(fSuite)) return false;
+    const entries = provKeys.map(k => DATA.details[k]?.[tid]).filter(Boolean);
+    if (fStatus === "FAIL_ANY") return entries.some(e => e.passed < e.total && !e.statuses.every(s => s === "unsupported"));
+    if (fStatus === "PASS_ALL") return entries.some(e => e.passed > 0);
+    return true;
+  });
+
+  let html = `<thead><tr>
+    <th>Task ID</th>
+    <th>Suite</th>
+    <th>Indian Legal Engine</th>
+    <th>Vaquill AI</th>
+    <th>eCourtsIndia</th>
+  </tr></thead><tbody>`;
+
+  for (const tid of filtered) {
+    const isExp = expandedTask === tid;
+    html += `<tr class="clickable-row" data-tid="${tid}">
+      <td><code>${tid}</code></td>
+      <td><span class="pill">${tid.slice(0, 3)}</span></td>
+      ${provKeys.map(k => `<td>${statusBadge(DATA.details[k]?.[tid])}</td>`).join("")}
+    </tr>`;
+    if (isExp) {
+      html += `<tr class="detail-row"><td colspan="5"><div class="detail-grid">`;
+      for (const k of provKeys) {
+        const e = DATA.details[k]?.[tid];
+        if (!e) continue;
+        const m = META[k];
+        const tInfo = e.telemetry.length
+          ? e.telemetry.map(t => `HTTP ${t.http_status} · ${t.latency_ms}ms · ₹${t.api_cost_inr} · ${t.endpoint}`).join("\n")
+          : "No outbound HTTP call (declared unsupported)";
+        html += `<div class="detail-box">
+          <h4><span><i class="dot" style="background:${m.color}"></i> ${m.label}</span> ${statusBadge(e)}</h4>
+          <div style="font-size:12px;color:var(--ink-muted)"><strong>Verifier:</strong> ${esc(e.details)}</div>
+          <pre>${esc(tInfo)}</pre>
+          <pre>${esc(JSON.stringify(e.sample_artifact, null, 2))}</pre>
+        </div>`;
+      }
+      html += `</div></td></tr>`;
+    }
+  }
+  html += `</tbody>`;
+  const tbl = document.getElementById("task-table");
+  tbl.innerHTML = html;
+  tbl.querySelectorAll(".clickable-row").forEach(tr => {
+    tr.addEventListener("click", () => {
+      expandedTask = expandedTask === tr.dataset.tid ? null : tr.dataset.tid;
+      renderTaskTable();
+    });
+  });
+}
+
+document.getElementById("lat-scale").addEventListener("change", renderLatencyChart);
+document.getElementById("filter-suite").addEventListener("change", renderTaskTable);
+document.getElementById("filter-status").addEventListener("change", renderTaskTable);
+document.getElementById("generated-at").textContent = `Generated: ${new Date(DATA.leaderboard.generated_at).toLocaleString()}`;
+
+renderTabs();
+renderView();
+renderSuiteChart();
+renderLatencyChart();
+renderParetoChart();
+renderTaskTable();
+</script>
+</body>
+</html>

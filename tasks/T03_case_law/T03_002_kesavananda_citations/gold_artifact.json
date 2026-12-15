@@ -1,0 +1,21 @@
+{
+  "task_id": "T03_002_kesavananda_citations",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "1973 INSC 91",
+    "court": "Supreme Court of India",
+    "judgment_text": "Parliament cannot alter the basic structure of the Constitution.",
+    "citations": [
+      "1967 INSC 45"
+    ]
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in/kesavananda-1973",
+      "citation": "1973 INSC 91",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

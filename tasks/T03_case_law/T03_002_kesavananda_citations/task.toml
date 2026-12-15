@@ -1,0 +1,23 @@
+id = "T03_002_kesavananda_citations"
+version = "1.0.0"
+suite = "T03_case_law"
+required_capabilities = ["caselaw"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "case"
+query = "Kesavananda Bharati v. State of Kerala basic structure"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Kesavananda Bharati v. State of Kerala (1973)"
+expected_neutral_citation = "1973 INSC 91"
+expected_court = "Supreme Court of India"
+required_citations = ["1967 INSC 45"]
+
+[fixtures]
+bad_failure_code = "HALLUCINATED_CITATION"

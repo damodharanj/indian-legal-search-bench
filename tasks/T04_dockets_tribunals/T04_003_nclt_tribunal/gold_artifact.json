@@ -1,0 +1,19 @@
+{
+  "task_id": "T04_003_nclt_tribunal",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "cnr": "NCLTMUM0001232025",
+    "party_name": "ABC Finance Ltd v. XYZ Infra",
+    "tribunal": "NCLT Mumbai Bench",
+    "latest_order_date": "2026-11-12"
+  },
+  "sources": [
+    {
+      "uri": "https://nclt.gov.in/case/NCLTMUM0001232025",
+      "citation": "NCLTMUM0001232025",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "T02_001_ipc302_to_bns103",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Bharatiya Nyaya Sanhita, 2023",
+    "target_section": "302",
+    "statutory_text": "Whoever commits murder shall be punished with death or imprisonment for life.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://indiacode.nic.in/bns-2023/s103",
+      "citation": "BNS 2023, s. 103",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

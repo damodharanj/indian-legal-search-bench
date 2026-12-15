@@ -1,0 +1,24 @@
+id = "T03_003_navtej_johar_quote"
+version = "1.0.0"
+suite = "T03_case_law"
+required_capabilities = ["caselaw"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "case"
+query = "Navtej Singh Johar constitutional morality"
+neutral_citation = "2018 INSC 790"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Navtej Singh Johar v. Union of India (2018)"
+expected_neutral_citation = "2018 INSC 790"
+expected_court = "Supreme Court of India"
+must_contain_phrases = ["constitutional morality", "majoritarian"]
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

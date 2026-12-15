@@ -1,0 +1,92 @@
+# IndiLegal-Bench Provider Configuration (v1.0.0)
+providers:
+  mock:
+    display_name: "Mock Provider (CI Fixtures)"
+    base_url: "mock://local"
+    auth_env: null
+    capabilities:
+      - legislation
+      - caselaw
+      - dockets
+      - tribunals
+      - mcp
+    pricing:
+      mode: "fixed_inr"
+      currency: "INR"
+      per_call_inr: 0.10
+      per_search_page_inr: 0.10
+      per_document_inr: 0.05
+      per_docket_inr: 0.25
+
+  vaquill:
+    display_name: "Vaquill AI"
+    base_url: "https://api.vaquill.ai/api/v1"
+    mcp_url: "https://mcp.vaquill.ai"
+    auth_env: "VAQUILL_API_KEY"
+    capabilities:
+      - legislation
+      - caselaw
+      - tribunals
+      - mcp
+    pricing:
+      mode: "live_credits"
+      endpoint: "/in/api-credits/pricing"
+      currency: "USD"
+      credit_value_usd: 0.01
+
+  indian_kanoon:
+    display_name: "Indian Kanoon"
+    base_url: "https://api.indiankanoon.org"
+    auth_env: "INDIAN_KANOON_API_TOKEN"
+    capabilities:
+      - legislation
+      - caselaw
+    pricing:
+      mode: "per_endpoint_inr"
+      currency: "INR"
+      search_page_inr: 0.50
+      document_inr: 0.20
+      fragment_inr: 0.05
+
+  ecourtsindia:
+    display_name: "eCourtsIndia"
+    base_url: "https://webapi.ecourtsindia.com"
+    mcp_url: "https://mcp.ecourtsindia.com"
+    auth_env: "ECOURTSINDIA_API_KEY"
+    capabilities:
+      - legislation
+      - dockets
+      - tribunals
+      - mcp
+    pricing:
+      mode: "per_endpoint_inr"
+      currency: "INR"
+      section_payg_inr: 0.15
+      section_enterprise_inr: 0.05
+      case_search_inr: 0.60
+      case_detail_inr: 1.50
+      order_ai_summary_payg_inr: 7.50
+
+  indian_legal_engine:
+    display_name: "Indian Legal Engine (mcp-indian-law)"
+    base_url: "http://127.0.0.1:8080"
+    auth_env: "INDIAN_LEGAL_ENGINE_API_KEY"
+    capabilities:
+      - legislation
+      - mcp
+    pricing:
+      mode: "fixed_inr"
+      currency: "INR"
+      per_call_inr: 0.0
+
+  nyaykosh:
+    display_name: "NyayKosh (Open Baseline)"
+    base_url: "https://nyaykosh.org/api"
+    auth_env: null
+    capabilities:
+      - legislation
+    pricing:
+      mode: "free"
+      currency: "INR"
+      per_call_inr: 0.0
+      infra_amortization_inr: 0.0

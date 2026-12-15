@@ -1,0 +1,8 @@
+/target/
+.env
+runs/*
+!runs/.gitkeep
+dashboard/node_modules/
+dashboard/dist/
+.DS_Store
+*.log

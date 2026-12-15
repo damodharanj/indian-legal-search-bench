@@ -1,0 +1,23 @@
+id = "T06_003_electronic_evidence_chain"
+version = "1.0.0"
+suite = "T06_multihop_agentic"
+required_capabilities = ["legislation", "caselaw", "mcp"]
+tracks = ["agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "multihop"
+query = "IEA 65B judgment -> BSA 63 -> status"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Multi-hop IEA 65B -> BSA 63"
+expected_target_act = "Bharatiya Sakshya Adhiniyam, 2023"
+expected_target_section = "63"
+expected_is_repealed = false
+required_chain_steps = ["judgment", "source_section", "mapped_section", "status_verified"]
+
+[fixtures]
+bad_failure_code = "SCHEMA_INVALID"

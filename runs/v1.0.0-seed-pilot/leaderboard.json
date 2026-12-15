@@ -1,0 +1,288 @@
+{
+  "spec_version": "1.0.0",
+  "generated_at": "2026-12-15T04:39:30.244057+00:00",
+  "providers": [
+    {
+      "provider": "indian_legal_engine",
+      "run_id": "20261215T043633Z_indian_legal_engine",
+      "track": "direct",
+      "total_task_runs": 45,
+      "supported_task_runs": 24,
+      "passed_task_runs": 21,
+      "pass_at_1_overall": 46.67,
+      "pass_at_1_supported": 87.5,
+      "coverage_pct": 53.33,
+      "safety_violations": 0,
+      "s_safe": 100.0,
+      "s_rel": 100.0,
+      "s_acc": 87.5,
+      "s_cost": 100.0,
+      "s_total": 88.0,
+      "api_calls": 42,
+      "error_rate_5xx_429": 0.0,
+      "p50_latency_ms": 100.9,
+      "p95_latency_ms": 377.05,
+      "total_api_cost_inr": 0.0,
+      "cprt_inr": 0.0,
+      "suites": {
+        "T01": {
+          "passed": 6,
+          "total": 9,
+          "supported": 9,
+          "pass_at_1_supported": 66.67
+        },
+        "T02": {
+          "passed": 9,
+          "total": 9,
+          "supported": 9,
+          "pass_at_1_supported": 100.0
+        },
+        "T03": {
+          "passed": 0,
+          "total": 9,
+          "supported": 0,
+          "pass_at_1_supported": null
+        },
+        "T04": {
+          "passed": 0,
+          "total": 9,
+          "supported": 0,
+          "pass_at_1_supported": null
+        },
+        "T05": {
+          "passed": 6,
+          "total": 9,
+          "supported": 6,
+          "pass_at_1_supported": 100.0
+        }
+      }
+    },
+    {
+      "provider": "vaquill",
+      "run_id": "20261215T043412Z_vaquill",
+      "track": "direct",
+      "total_task_runs": 45,
+      "supported_task_runs": 36,
+      "passed_task_runs": 24,
+      "pass_at_1_overall": 53.33,
+      "pass_at_1_supported": 66.67,
+      "coverage_pct": 80.0,
+      "safety_violations": 3,
+      "s_safe": 100.0,
+      "s_rel": 60.48,
+      "s_acc": 66.67,
+      "s_cost": 0.0,
+      "s_total": 64.72,
+      "api_calls": 50,
+      "error_rate_5xx_429": 4.0,
+      "p50_latency_ms": 636.09,
+      "p95_latency_ms": 20854.49,
+      "total_api_cost_inr": 63.375,
+      "cprt_inr": 2.6406,
+      "suites": {
+        "T01": {
+          "passed": 6,
+          "total": 9,
+          "supported": 9,
+          "pass_at_1_supported": 66.67
+        },
+        "T02": {
+          "passed": 9,
+          "total": 9,
+          "supported": 9,
+          "pass_at_1_supported": 100.0
+        },
+        "T03": {
+          "passed": 0,
+          "total": 9,
+          "supported": 9,
+          "pass_at_1_supported": 0.0
+        },
+        "T04": {
+          "passed": 0,
+          "total": 9,
+          "supported": 0,
+          "pass_at_1_supported": null
+        },
+        "T05": {
+          "passed": 9,
+          "total": 9,
+          "supported": 9,
+          "pass_at_1_supported": 100.0
+        }
+      }
+    },
+    {
+      "provider": "ecourtsindia",
+      "run_id": "20261215T043715Z_ecourtsindia",
+      "track": "direct",
+      "total_task_runs": 45,
+      "supported_task_runs": 12,
+      "passed_task_runs": 6,
+      "pass_at_1_overall": 13.33,
+      "pass_at_1_supported": 50.0,
+      "coverage_pct": 26.67,
+      "safety_violations": 3,
+      "s_safe": 0.0,
+      "s_rel": 61.37,
+      "s_acc": 50.0,
+      "s_cost": 33.88,
+      "s_total": 35.22,
+      "api_calls": 12,
+      "error_rate_5xx_429": 0.0,
+      "p50_latency_ms": 126.81,
+      "p95_latency_ms": 43699.49,
+      "total_api_cost_inr": 8.1,
+      "cprt_inr": 1.35,
+      "suites": {
+        "T01": {
+          "passed": 0,
+          "total": 9,
+          "supported": 0,
+          "pass_at_1_supported": null
+        },
+        "T02": {
+          "passed": 0,
+          "total": 9,
+          "supported": 0,
+          "pass_at_1_supported": null
+        },
+        "T03": {
+          "passed": 0,
+          "total": 9,
+          "supported": 3,
+          "pass_at_1_supported": 0.0
+        },
+        "T04": {
+          "passed": 6,
+          "total": 9,
+          "supported": 9,
+          "pass_at_1_supported": 66.67
+        },
+        "T05": {
+          "passed": 0,
+          "total": 9,
+          "supported": 0,
+          "pass_at_1_supported": null
+        }
+      }
+    }
+  ],
+  "views": {
+    "caselaw_research": [
+      {
+        "provider": "indian_legal_engine",
+        "pass_at_1_supported": 100.0,
+        "coverage_pct": 33.33,
+        "cprt_inr": 0.0,
+        "p50_latency_ms": 100.9
+      },
+      {
+        "provider": "vaquill",
+        "pass_at_1_supported": 50.0,
+        "coverage_pct": 100.0,
+        "cprt_inr": 2.6406,
+        "p50_latency_ms": 636.09
+      },
+      {
+        "provider": "ecourtsindia",
+        "pass_at_1_supported": 0.0,
+        "coverage_pct": 16.67,
+        "cprt_inr": 1.35,
+        "p50_latency_ms": 126.81
+      }
+    ],
+    "legislation_compliance": [
+      {
+        "provider": "indian_legal_engine",
+        "pass_at_1_supported": 87.5,
+        "coverage_pct": 88.89,
+        "cprt_inr": 0.0,
+        "p50_latency_ms": 100.9
+      },
+      {
+        "provider": "vaquill",
+        "pass_at_1_supported": 88.89,
+        "coverage_pct": 100.0,
+        "cprt_inr": 2.6406,
+        "p50_latency_ms": 636.09
+      },
+      {
+        "provider": "ecourtsindia",
+        "pass_at_1_supported": null,
+        "coverage_pct": 0.0,
+        "cprt_inr": 1.35,
+        "p50_latency_ms": 126.81
+      }
+    ],
+    "litigation_docket_ops": [
+      {
+        "provider": "indian_legal_engine",
+        "pass_at_1_supported": 100.0,
+        "coverage_pct": 33.33,
+        "cprt_inr": 0.0,
+        "p50_latency_ms": 100.9
+      },
+      {
+        "provider": "vaquill",
+        "pass_at_1_supported": 100.0,
+        "coverage_pct": 50.0,
+        "cprt_inr": 2.6406,
+        "p50_latency_ms": 636.09
+      },
+      {
+        "provider": "ecourtsindia",
+        "pass_at_1_supported": 66.67,
+        "coverage_pct": 50.0,
+        "cprt_inr": 1.35,
+        "p50_latency_ms": 126.81
+      }
+    ],
+    "overall_fullstack": [
+      {
+        "provider": "indian_legal_engine",
+        "pass_at_1_supported": 87.5,
+        "coverage_pct": 53.33,
+        "cprt_inr": 0.0,
+        "p50_latency_ms": 100.9
+      },
+      {
+        "provider": "vaquill",
+        "pass_at_1_supported": 66.67,
+        "coverage_pct": 80.0,
+        "cprt_inr": 2.6406,
+        "p50_latency_ms": 636.09
+      },
+      {
+        "provider": "ecourtsindia",
+        "pass_at_1_supported": 50.0,
+        "coverage_pct": 26.67,
+        "cprt_inr": 1.35,
+        "p50_latency_ms": 126.81
+      }
+    ],
+    "shared_statutory_h2h_ile_vs_vaquill": [
+      {
+        "provider": "indian_legal_engine",
+        "pass_at_1_supported": 87.5,
+        "coverage_pct": 100.0,
+        "cprt_inr": 0.0,
+        "p50_latency_ms": 100.9
+      },
+      {
+        "provider": "vaquill",
+        "pass_at_1_supported": 87.5,
+        "coverage_pct": 100.0,
+        "cprt_inr": 2.6406,
+        "p50_latency_ms": 636.09
+      },
+      {
+        "provider": "ecourtsindia",
+        "pass_at_1_supported": null,
+        "coverage_pct": 0.0,
+        "cprt_inr": 1.35,
+        "p50_latency_ms": 126.81
+      }
+    ]
+  }
+}

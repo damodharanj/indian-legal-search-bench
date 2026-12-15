@@ -1,0 +1,25 @@
+id = "T02_001_ipc302_to_bns103"
+version = "1.0.0"
+suite = "T02_code_transition"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "code_map"
+source_code = "IPC"
+source_section = "302"
+target_code = "BNS"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 302, Indian Penal Code, 1860"
+expected_target_act = "Bharatiya Nyaya Sanhita, 2023"
+expected_target_section = "103"
+must_contain_phrases = ["murder"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"
