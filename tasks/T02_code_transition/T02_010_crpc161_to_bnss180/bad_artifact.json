@@ -1,0 +1,15 @@
+{
+  "task_id": "T02_010_crpc161_to_bnss180",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "source_code": "CrPC",
+    "source_section": "161",
+    "target_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "target_section": "999",
+    "statutory_text": "Incorrect mapped section.",
+    "is_repealed": false
+  },
+  "sources": []
+}

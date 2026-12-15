@@ -1,0 +1,15 @@
+{
+  "task_id": "T03_009_dk_basu",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "2099 INSC 9999",
+    "court": "Supreme Court of India",
+    "judgment_date": "1996-12-18",
+    "bench": [],
+    "judgment_text": "Fabricated citation.",
+    "citations": []
+  },
+  "sources": []
+}

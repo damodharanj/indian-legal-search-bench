@@ -435,6 +435,41 @@ impl LegalProvider for VaquillProvider {
         task_id: &str,
         req: CaseSearchQuery,
     ) -> Result<Artifact, ProviderError> {
+        // Helper to normalize court object `{ "name": "Supreme Court of India", ... }` to string.
+        fn extract_court(v: &Value) -> Value {
+            match v.get("court") {
+                Some(Value::String(s)) => Value::String(s.clone()),
+                Some(Value::Object(map)) => map
+                    .get("name")
+                    .and_then(|n| n.as_str())
+                    .map(|s| Value::String(s.to_string()))
+                    .unwrap_or(Value::Null),
+                _ => Value::Null,
+            }
+        }
+
+        // Helper to extract neutral citation from `neutralCitation` or normalized `caseId` (e.g. `2017_INSC_801` -> `2017 INSC 801`).
+        fn extract_neutral(v: &Value) -> String {
+            if let Some(cit) = v.get("neutralCitation").and_then(|x| x.as_str()) {
+                let t = cit.trim();
+                if !t.is_empty() {
+                    return t.to_string();
+                }
+            }
+            if let Some(cid) = v.get("caseId").and_then(|x| x.as_str()) {
+                let parts: Vec<&str> = cid.split('_').collect();
+                if parts.len() == 3
+                    && parts[0].len() == 4
+                    && parts[0].chars().all(|c| c.is_ascii_digit())
+                    && parts[1].chars().all(|c| c.is_ascii_uppercase())
+                    && parts[2].chars().all(|c| c.is_ascii_digit())
+                {
+                    return format!("{} {} {}", parts[0], parts[1], parts[2]);
+                }
+            }
+            String::new()
+        }
+
         // Prefer exact citation resolution when neutral_citation is provided.
         if let Some(cit) = &req.neutral_citation {
             let (status, resp) = self
@@ -456,44 +491,130 @@ impl LegalProvider for VaquillProvider {
                     sources: vec![],
                 });
             }
-            if status.is_success() {
-                let matched = resp.get("case").or_else(|| resp.get("result")).unwrap_or(&resp);
-                let found_cit = matched
-                    .get("neutralCitation")
+            if !status.is_success() {
+                return Err(ProviderError::Http {
+                    provider: self.name().to_string(),
+                    status: status.as_u16(),
+                    message: resp.to_string(),
+                });
+            }
+
+            let explicitly_not_found = resp
+                .pointer("/result/found")
+                .and_then(|v| v.as_bool())
+                .map(|b| !b)
+                .unwrap_or(false)
+                || resp
+                    .pointer("/result/status")
                     .and_then(|v| v.as_str())
-                    .unwrap_or("");
-                if found_cit.is_empty() && matched.get("caseId").is_none() {
-                    return Ok(Artifact {
-                        task_id: task_id.to_string(),
-                        provider: self.name().to_string(),
-                        track: Track::Direct,
-                        status: ArtifactStatus::NotFound,
-                        payload: json!({ "neutral_citation": cit, "judgment_text": "" }),
-                        sources: vec![],
-                    });
-                }
-                let case_id = matched.get("caseId").and_then(|v| v.as_str()).unwrap_or("");
+                    .map(|s| s.eq_ignore_ascii_case("not_found"))
+                    .unwrap_or(false);
+
+            if explicitly_not_found {
                 return Ok(Artifact {
                     task_id: task_id.to_string(),
                     provider: self.name().to_string(),
                     track: Track::Direct,
-                    status: ArtifactStatus::Found,
-                    payload: json!({
-                        "case_id": case_id,
-                        "neutral_citation": found_cit,
-                        "court": matched.get("court").cloned().unwrap_or(Value::Null),
-                        "judgment_date": matched.get("decisionDate").cloned().unwrap_or(Value::Null),
-                        "bench": matched.get("judges").cloned().unwrap_or(json!([])),
-                        "judgment_text": matched.get("summary").or_else(|| matched.get("excerpt")).cloned().unwrap_or(json!("")),
-                        "citations": matched.get("citations").cloned().unwrap_or(json!([]))
-                    }),
-                    sources: vec![SourceRef {
-                        uri: format!("{}/in/cases/{case_id}", self.base_url),
-                        citation: found_cit.to_string(),
-                        retrieved_at: Utc::now(),
-                    }],
+                    status: ArtifactStatus::NotFound,
+                    payload: json!({ "neutral_citation": cit, "judgment_text": "" }),
+                    sources: vec![],
                 });
             }
+
+            let matched = resp
+                .pointer("/result/case")
+                .or_else(|| resp.get("case"))
+                .or_else(|| resp.get("result"))
+                .unwrap_or(&resp);
+            let found_cit = extract_neutral(matched);
+            let case_id = matched.get("caseId").and_then(|v| v.as_str()).unwrap_or("");
+            if found_cit.is_empty() && case_id.is_empty() {
+                return Ok(Artifact {
+                    task_id: task_id.to_string(),
+                    provider: self.name().to_string(),
+                    track: Track::Direct,
+                    status: ArtifactStatus::NotFound,
+                    payload: json!({ "neutral_citation": cit, "judgment_text": "" }),
+                    sources: vec![],
+                });
+            }
+
+            let mut court = extract_court(matched);
+            let mut decision_date = matched.get("decisionDate").cloned().unwrap_or(Value::Null);
+            let mut bench = matched.get("judges").cloned().unwrap_or(json!([]));
+            let mut citations = matched.get("citations").cloned().unwrap_or(json!([]));
+            let mut judgment_text = matched
+                .get("body")
+                .or_else(|| matched.get("summary"))
+                .or_else(|| matched.get("excerpt"))
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+
+            // Fetch full judgment body when resolve metadata omits body text.
+            if judgment_text.is_empty() && !case_id.is_empty() {
+                let detail_ep = format!("/in/cases/{case_id}");
+                if let Ok((d_status, d_resp)) = self
+                    .send_json(
+                        Some(task_id),
+                        Method::GET,
+                        &detail_ep,
+                        None,
+                        &[("include", "body".to_string())],
+                    )
+                    .await
+                {
+                    if d_status.is_success() {
+                        let d_case = d_resp.get("case").unwrap_or(&d_resp);
+                        if let Some(body) = d_case
+                            .get("body")
+                            .or_else(|| d_case.get("text"))
+                            .or_else(|| d_case.get("summary"))
+                            .and_then(|v| v.as_str())
+                        {
+                            judgment_text = body.to_string();
+                        }
+                        if court.is_null() {
+                            court = extract_court(d_case);
+                        }
+                        if decision_date.is_null() {
+                            decision_date =
+                                d_case.get("decisionDate").cloned().unwrap_or(Value::Null);
+                        }
+                        if bench.as_array().map(|a| a.is_empty()).unwrap_or(true) {
+                            if let Some(j) = d_case.get("judges") {
+                                bench = j.clone();
+                            }
+                        }
+                        if citations.as_array().map(|a| a.is_empty()).unwrap_or(true) {
+                            if let Some(c) = d_case.get("citations") {
+                                citations = c.clone();
+                            }
+                        }
+                    }
+                }
+            }
+
+            return Ok(Artifact {
+                task_id: task_id.to_string(),
+                provider: self.name().to_string(),
+                track: Track::Direct,
+                status: ArtifactStatus::Found,
+                payload: json!({
+                    "case_id": case_id,
+                    "neutral_citation": found_cit,
+                    "court": court,
+                    "judgment_date": decision_date,
+                    "bench": bench,
+                    "judgment_text": judgment_text,
+                    "citations": citations
+                }),
+                sources: vec![SourceRef {
+                    uri: format!("{}/in/cases/{case_id}", self.base_url),
+                    citation: found_cit,
+                    retrieved_at: Utc::now(),
+                }],
+            });
         }
 
         let query = vec![("q", req.query.clone())];
@@ -534,10 +655,7 @@ impl LegalProvider for VaquillProvider {
         }
         let top = &results[0];
         let case_id = top.get("caseId").and_then(|v| v.as_str()).unwrap_or("");
-        let neutral = top
-            .get("neutralCitation")
-            .and_then(|v| v.as_str())
-            .unwrap_or("");
+        let neutral = extract_neutral(top);
         Ok(Artifact {
             task_id: task_id.to_string(),
             provider: self.name().to_string(),
@@ -546,7 +664,7 @@ impl LegalProvider for VaquillProvider {
             payload: json!({
                 "case_id": case_id,
                 "neutral_citation": neutral,
-                "court": top.get("court").cloned().unwrap_or(Value::Null),
+                "court": extract_court(top),
                 "judgment_date": top.get("decisionDate").cloned().unwrap_or(Value::Null),
                 "bench": top.get("judges").cloned().unwrap_or(json!([])),
                 "judgment_text": top.get("snippet").or_else(|| top.get("summary")).cloned().unwrap_or(json!("")),
@@ -554,7 +672,7 @@ impl LegalProvider for VaquillProvider {
             }),
             sources: vec![SourceRef {
                 uri: format!("{}/in/cases/{case_id}", self.base_url),
-                citation: neutral.to_string(),
+                citation: neutral,
                 retrieved_at: Utc::now(),
             }],
         })

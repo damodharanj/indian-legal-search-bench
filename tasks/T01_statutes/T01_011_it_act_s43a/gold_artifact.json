@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_011_it_act_s43a",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Information Technology Act, 2000",
+    "target_section": "43A",
+    "statutory_text": "Where a body corporate possessing, dealing or handling any sensitive personal data or information in a computer resource which it owns, controls or operates is negligent in implementing reasonable security practices.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 43A, Information Technology Act, 2000",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

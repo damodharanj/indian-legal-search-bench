@@ -1,0 +1,23 @@
+{
+  "task_id": "T03_011_supriyo_marriage",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "2023 INSC 920",
+    "court": "Supreme Court of India",
+    "judgment_date": "2023-10-17",
+    "bench": [
+      "Supreme Court Bench"
+    ],
+    "judgment_text": "Landmark judgment text containing marriage.",
+    "citations": []
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in",
+      "citation": "2023 INSC 920",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

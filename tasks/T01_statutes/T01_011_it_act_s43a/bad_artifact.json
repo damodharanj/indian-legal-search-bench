@@ -1,0 +1,13 @@
+{
+  "task_id": "T01_011_it_act_s43a",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Information Technology Act, 2000",
+    "target_section": "43A",
+    "statutory_text": "Unrelated provision with no matching statutory keywords.",
+    "is_repealed": false
+  },
+  "sources": []
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "T01_015_tn_tenancy_act",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017",
+    "target_section": "21",
+    "statutory_text": "Unrelated provision with no matching statutory keywords.",
+    "is_repealed": false,
+    "state": "Tamil Nadu"
+  },
+  "sources": []
+}

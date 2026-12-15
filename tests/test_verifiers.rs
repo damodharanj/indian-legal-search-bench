@@ -21,12 +21,12 @@ fn discover_task_dirs(tasks_dir: &Path) -> Vec<PathBuf> {
 }
 
 #[test]
-fn all_18_seed_tasks_pass_gold_and_fail_bad_with_exact_code() {
+fn all_tasks_pass_gold_and_fail_bad_with_exact_code() {
     let task_dirs = discover_task_dirs(Path::new("tasks"));
-    assert_eq!(
-        task_dirs.len(),
-        18,
-        "Phase 2 requires 18 seed tasks (3 per suite T01-T06)"
+    assert!(
+        task_dirs.len() >= 60,
+        "v2.0.0 requires 60+ verified tasks, found {}",
+        task_dirs.len()
     );
 
     for task_dir in &task_dirs {

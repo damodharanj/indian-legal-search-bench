@@ -1,0 +1,25 @@
+id = "T01_005_const_art19"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Article 19 freedom of speech and expression"
+act_name = "Constitution of India"
+section = "19"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 19, Constitution of India"
+expected_target_act = "Constitution of India"
+expected_target_section = "19"
+must_contain_phrases = ["freedom of speech and expression"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

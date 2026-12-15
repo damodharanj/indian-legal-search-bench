@@ -1,0 +1,19 @@
+{
+  "task_id": "T04_005_mumbai_bhoiwada_cnr",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "cnr": "MHMM150020472009",
+    "party_name": "TATA MOTORS",
+    "court": "Bhoiwada Court",
+    "latest_order_date": "2011-01-01"
+  },
+  "sources": [
+    {
+      "uri": "https://webapi.ecourtsindia.com/api/partner/case/MHMM150020472009",
+      "citation": "MHMM150020472009",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

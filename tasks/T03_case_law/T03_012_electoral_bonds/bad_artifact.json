@@ -1,0 +1,15 @@
+{
+  "task_id": "T03_012_electoral_bonds",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "2099 INSC 9999",
+    "court": "Supreme Court of India",
+    "judgment_date": "2024-02-15",
+    "bench": [],
+    "judgment_text": "Fabricated citation.",
+    "citations": []
+  },
+  "sources": []
+}

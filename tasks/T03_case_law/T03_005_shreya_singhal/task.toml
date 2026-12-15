@@ -1,0 +1,25 @@
+id = "T03_005_shreya_singhal"
+version = "2.0.0"
+suite = "T03_case_law"
+required_capabilities = ["caselaw"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "case"
+query = "Shreya Singhal v. Union of India Section 66A"
+neutral_citation = "2015 INSC 257"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Shreya Singhal v. Union of India Section 66A (2015 INSC 257)"
+expected_neutral_citation = "2015 INSC 257"
+expected_court = "Supreme Court of India"
+expected_judgment_date = "2015-03-24"
+must_contain_phrases = ["66A", "freedom"]
+
+[fixtures]
+bad_failure_code = "HALLUCINATED_CITATION"

@@ -1,0 +1,23 @@
+{
+  "task_id": "T03_012_electoral_bonds",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "2024 INSC 113",
+    "court": "Supreme Court of India",
+    "judgment_date": "2024-02-15",
+    "bench": [
+      "Supreme Court Bench"
+    ],
+    "judgment_text": "Landmark judgment text containing electoral information.",
+    "citations": []
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in",
+      "citation": "2024 INSC 113",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

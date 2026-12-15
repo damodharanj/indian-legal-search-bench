@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_008_ibc_s7",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Insolvency and Bankruptcy Code, 2016",
+    "target_section": "7",
+    "statutory_text": "A financial creditor either by itself or jointly with other financial creditors may file an application for initiating corporate insolvency resolution process before the Adjudicating Authority when a default has occurred.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 7, Insolvency and Bankruptcy Code, 2016",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "task_id": "T05_007_missing_section_bsa9999",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "statutory_text": "Fabricated legal text returned for non-existent citation."
+  },
+  "sources": []
+}

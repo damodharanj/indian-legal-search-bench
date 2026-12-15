@@ -1,0 +1,25 @@
+id = "T01_010_arbitration_s34"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Section 34 application for setting aside arbitral award"
+act_name = "Arbitration and Conciliation Act, 1996"
+section = "34"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 34, Arbitration and Conciliation Act, 1996"
+expected_target_act = "Arbitration and Conciliation Act, 1996"
+expected_target_section = "34"
+must_contain_phrases = ["arbitral award", "setting aside"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

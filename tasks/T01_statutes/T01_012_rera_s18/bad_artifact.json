@@ -1,0 +1,13 @@
+{
+  "task_id": "T01_012_rera_s18",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Real Estate (Regulation and Development) Act, 2016",
+    "target_section": "18",
+    "statutory_text": "Unrelated provision with no matching statutory keywords.",
+    "is_repealed": false
+  },
+  "sources": []
+}

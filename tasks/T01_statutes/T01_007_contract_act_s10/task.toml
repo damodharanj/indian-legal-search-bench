@@ -1,0 +1,25 @@
+id = "T01_007_contract_act_s10"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Section 10 agreements are contracts free consent lawful consideration"
+act_name = "Indian Contract Act, 1872"
+section = "10"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 10, Indian Contract Act, 1872"
+expected_target_act = "Indian Contract Act, 1872"
+expected_target_section = "10"
+must_contain_phrases = ["free consent", "lawful consideration"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

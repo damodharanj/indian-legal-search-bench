@@ -1,0 +1,19 @@
+{
+  "task_id": "T04_004_delhi_tis_hazari_cnr",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "cnr": "DLCT010103492013",
+    "party_name": "Shyam Babu",
+    "court": "Tis Hazari Court",
+    "latest_order_date": "2015-01-01"
+  },
+  "sources": [
+    {
+      "uri": "https://webapi.ecourtsindia.com/api/partner/case/DLCT010103492013",
+      "citation": "DLCT010103492013",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

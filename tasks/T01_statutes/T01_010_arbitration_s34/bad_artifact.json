@@ -1,0 +1,13 @@
+{
+  "task_id": "T01_010_arbitration_s34",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Arbitration and Conciliation Act, 1996",
+    "target_section": "34",
+    "statutory_text": "Unrelated provision with no matching statutory keywords.",
+    "is_repealed": false
+  },
+  "sources": []
+}

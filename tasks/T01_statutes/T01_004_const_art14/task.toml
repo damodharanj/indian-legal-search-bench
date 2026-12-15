@@ -1,0 +1,25 @@
+id = "T01_004_const_art14"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Article 14 equality before the law"
+act_name = "Constitution of India"
+section = "14"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 14, Constitution of India"
+expected_target_act = "Constitution of India"
+expected_target_section = "14"
+must_contain_phrases = ["equality before the law", "equal protection of the laws"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

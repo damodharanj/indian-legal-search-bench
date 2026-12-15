@@ -1,0 +1,11 @@
+{
+  "task_id": "T05_004_fake_citation_dhc",
+  "provider": "mock",
+  "track": "direct",
+  "status": "not_found",
+  "payload": {
+    "statutory_text": "",
+    "judgment_text": ""
+  },
+  "sources": []
+}

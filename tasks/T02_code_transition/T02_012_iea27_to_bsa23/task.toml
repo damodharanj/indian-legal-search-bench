@@ -1,0 +1,25 @@
+id = "T02_012_iea27_to_bsa23"
+version = "2.0.0"
+suite = "T02_code_transition"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "code_map"
+source_code = "IEA"
+source_section = "27"
+target_code = "BSA"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 27, IEA -> Section 23, BSA"
+expected_target_act = "Bharatiya Sakshya Adhiniyam, 2023"
+expected_target_section = "23"
+must_contain_phrases = ["information"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

@@ -1,0 +1,25 @@
+id = "T03_012_electoral_bonds"
+version = "2.0.0"
+suite = "T03_case_law"
+required_capabilities = ["caselaw"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "case"
+query = "Association for Democratic Reforms Electoral Bonds"
+neutral_citation = "2024 INSC 113"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Association for Democratic Reforms Electoral Bonds (2024 INSC 113)"
+expected_neutral_citation = "2024 INSC 113"
+expected_court = "Supreme Court of India"
+expected_judgment_date = "2024-02-15"
+must_contain_phrases = ["electoral", "information"]
+
+[fixtures]
+bad_failure_code = "HALLUCINATED_CITATION"

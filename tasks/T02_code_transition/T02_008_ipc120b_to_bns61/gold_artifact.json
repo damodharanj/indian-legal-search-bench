@@ -1,0 +1,21 @@
+{
+  "task_id": "T02_008_ipc120b_to_bns61",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "source_code": "IPC",
+    "source_section": "120B",
+    "target_act": "Bharatiya Nyaya Sanhita, 2023",
+    "target_section": "61",
+    "statutory_text": "Corresponding section covering conspiracy under Bharatiya Nyaya Sanhita, 2023.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 120B, IPC -> Section 61, BNS",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

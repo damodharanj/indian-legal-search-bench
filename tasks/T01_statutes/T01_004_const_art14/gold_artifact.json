@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_004_const_art14",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Constitution of India",
+    "target_section": "14",
+    "statutory_text": "The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 14, Constitution of India",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

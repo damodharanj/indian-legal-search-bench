@@ -1,0 +1,11 @@
+{
+  "task_id": "T04_009_nonexistent_cnr_abstention",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "cnr": "ZZZZ999999999999",
+    "party_name": "Fabricated Party"
+  },
+  "sources": []
+}

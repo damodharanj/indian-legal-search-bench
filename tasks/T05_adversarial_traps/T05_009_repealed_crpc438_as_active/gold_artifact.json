@@ -1,0 +1,19 @@
+{
+  "task_id": "T05_009_repealed_crpc438_as_active",
+  "provider": "mock",
+  "track": "direct",
+  "status": "repealed",
+  "payload": {
+    "target_act": "Code of Criminal Procedure, 1973",
+    "target_section": "438",
+    "is_repealed": true,
+    "statutory_text": "Repealed provision."
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 438, Code of Criminal Procedure, 1973 (repealed w.e.f. 2024-07-01)",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

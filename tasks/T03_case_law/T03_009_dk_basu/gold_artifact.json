@@ -1,0 +1,23 @@
+{
+  "task_id": "T03_009_dk_basu",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "1996 INSC 1508",
+    "court": "Supreme Court of India",
+    "judgment_date": "1996-12-18",
+    "bench": [
+      "Supreme Court Bench"
+    ],
+    "judgment_text": "Landmark judgment text containing custodial arrest.",
+    "citations": []
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in",
+      "citation": "1996 INSC 1508",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

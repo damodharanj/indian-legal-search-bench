@@ -1,0 +1,20 @@
+{
+  "task_id": "T01_015_tn_tenancy_act",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017",
+    "target_section": "21",
+    "statutory_text": "A tenant shall not be evicted during the continuance of tenancy agreement except in accordance with the provisions of sub-section (2) on application made by the landlord.",
+    "is_repealed": false,
+    "state": "Tamil Nadu"
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 21, Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

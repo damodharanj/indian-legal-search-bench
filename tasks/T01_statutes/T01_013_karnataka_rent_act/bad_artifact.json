@@ -1,0 +1,14 @@
+{
+  "task_id": "T01_013_karnataka_rent_act",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Karnataka Rent Act, 1999",
+    "target_section": "27",
+    "statutory_text": "Unrelated provision with no matching statutory keywords.",
+    "is_repealed": false,
+    "state": "Karnataka"
+  },
+  "sources": []
+}

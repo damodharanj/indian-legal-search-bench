@@ -1,0 +1,23 @@
+{
+  "task_id": "T03_008_arnesh_kumar",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "2014 INSC 445",
+    "court": "Supreme Court of India",
+    "judgment_date": "2014-07-02",
+    "bench": [
+      "Supreme Court Bench"
+    ],
+    "judgment_text": "Landmark judgment text containing arrest 498.",
+    "citations": []
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in",
+      "citation": "2014 INSC 445",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

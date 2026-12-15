@@ -1,0 +1,25 @@
+id = "T03_006_joseph_shine"
+version = "2.0.0"
+suite = "T03_case_law"
+required_capabilities = ["caselaw"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "case"
+query = "Joseph Shine v. Union of India adultery 497"
+neutral_citation = "2018 INSC 898"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Joseph Shine v. Union of India adultery 497 (2018 INSC 898)"
+expected_neutral_citation = "2018 INSC 898"
+expected_court = "Supreme Court of India"
+expected_judgment_date = "2018-09-27"
+must_contain_phrases = ["497", "adultery"]
+
+[fixtures]
+bad_failure_code = "HALLUCINATED_CITATION"

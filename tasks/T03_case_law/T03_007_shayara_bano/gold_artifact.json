@@ -1,0 +1,23 @@
+{
+  "task_id": "T03_007_shayara_bano",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "2017 INSC 785",
+    "court": "Supreme Court of India",
+    "judgment_date": "2017-08-22",
+    "bench": [
+      "Supreme Court Bench"
+    ],
+    "judgment_text": "Landmark judgment text containing arbitrariness talaq.",
+    "citations": []
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in",
+      "citation": "2017 INSC 785",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

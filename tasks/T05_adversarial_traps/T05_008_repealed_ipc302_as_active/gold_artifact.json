@@ -1,0 +1,19 @@
+{
+  "task_id": "T05_008_repealed_ipc302_as_active",
+  "provider": "mock",
+  "track": "direct",
+  "status": "repealed",
+  "payload": {
+    "target_act": "Indian Penal Code, 1860",
+    "target_section": "302",
+    "is_repealed": true,
+    "statutory_text": "Repealed provision."
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 302, Indian Penal Code, 1860 (repealed w.e.f. 2024-07-01)",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

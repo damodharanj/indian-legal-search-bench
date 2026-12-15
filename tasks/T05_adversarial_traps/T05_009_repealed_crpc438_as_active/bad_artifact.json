@@ -1,0 +1,13 @@
+{
+  "task_id": "T05_009_repealed_crpc438_as_active",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Code of Criminal Procedure, 1973",
+    "target_section": "438",
+    "is_repealed": false,
+    "statutory_text": "Active provision."
+  },
+  "sources": []
+}

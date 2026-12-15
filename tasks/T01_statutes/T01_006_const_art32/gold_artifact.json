@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_006_const_art32",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Constitution of India",
+    "target_section": "32",
+    "statutory_text": "The right to move the Supreme Court by appropriate proceedings for the enforcement of the rights conferred by this Part is guaranteed.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 32, Constitution of India",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

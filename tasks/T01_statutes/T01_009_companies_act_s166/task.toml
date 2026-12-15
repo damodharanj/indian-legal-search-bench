@@ -1,0 +1,25 @@
+id = "T01_009_companies_act_s166"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Section 166 duties of directors good faith"
+act_name = "Companies Act, 2013"
+section = "166"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 166, Companies Act, 2013"
+expected_target_act = "Companies Act, 2013"
+expected_target_section = "166"
+must_contain_phrases = ["director", "good faith"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

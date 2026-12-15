@@ -1,0 +1,15 @@
+{
+  "task_id": "T02_008_ipc120b_to_bns61",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "source_code": "IPC",
+    "source_section": "120B",
+    "target_act": "Bharatiya Nyaya Sanhita, 2023",
+    "target_section": "999",
+    "statutory_text": "Incorrect mapped section.",
+    "is_repealed": false
+  },
+  "sources": []
+}

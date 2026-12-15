@@ -1,0 +1,27 @@
+id = "T01_015_tn_tenancy_act"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Tamil Nadu tenancy act 2017 section 21 repossession of premises by landlord"
+act_name = "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017"
+section = "21"
+state = "Tamil Nadu"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 21, Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017"
+expected_target_act = "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017"
+expected_target_section = "21"
+must_contain_phrases = ["landlord", "tenant"]
+expected_is_repealed = false
+expected_state = "Tamil Nadu"
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

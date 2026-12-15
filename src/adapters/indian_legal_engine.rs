@@ -181,29 +181,13 @@ impl IndianLegalEngineProvider {
             .unwrap_or(false)
     }
 
-    /// Format `(act_name, section)` into a clean citation string accepted by `/api/v1/resolve`.
+    /// Format `(act_name, section)` into a standard Indian legal citation string for `/api/v1/resolve`.
     fn format_resolve_citation(act: &str, sec: &str) -> String {
-        let lower = act.to_lowercase();
-        let short = if lower.contains("indian penal code") {
-            "IPC"
-        } else if lower.contains("bharatiya nyaya sanhita") {
-            "BNS"
-        } else if lower.contains("code of criminal procedure") {
-            "CrPC"
-        } else if lower.contains("bharatiya nagarik suraksha") {
-            "BNSS"
-        } else if lower.contains("indian evidence act") {
-            "IEA"
-        } else if lower.contains("bharatiya sakshya") {
-            "BSA"
-        } else if lower.contains("digital personal data protection") {
-            "DPDP Act"
-        } else if lower.contains("constitution of india") {
-            return format!("Article {sec}");
+        if act.to_lowercase().contains("constitution") {
+            format!("Article {sec}")
         } else {
-            return format!("{act} {sec}");
-        };
-        format!("{short} {sec}")
+            format!("Section {sec} {act}")
+        }
     }
 }
 

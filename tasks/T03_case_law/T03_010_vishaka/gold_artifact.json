@@ -1,0 +1,23 @@
+{
+  "task_id": "T03_010_vishaka",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "1997 INSC 604",
+    "court": "Supreme Court of India",
+    "judgment_date": "1997-08-13",
+    "bench": [
+      "Supreme Court Bench"
+    ],
+    "judgment_text": "Landmark judgment text containing sexual harassment workplace.",
+    "citations": []
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in",
+      "citation": "1997 INSC 604",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

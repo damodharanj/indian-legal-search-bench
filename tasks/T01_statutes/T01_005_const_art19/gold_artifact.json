@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_005_const_art19",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Constitution of India",
+    "target_section": "19",
+    "statutory_text": "All citizens shall have the right to freedom of speech and expression and to assemble peaceably and without arms.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 19, Constitution of India",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

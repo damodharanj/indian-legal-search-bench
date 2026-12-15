@@ -1,0 +1,25 @@
+id = "T03_011_supriyo_marriage"
+version = "2.0.0"
+suite = "T03_case_law"
+required_capabilities = ["caselaw"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "case"
+query = "Supriyo v. Union of India marriage equality"
+neutral_citation = "2023 INSC 920"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Supriyo v. Union of India marriage equality (2023 INSC 920)"
+expected_neutral_citation = "2023 INSC 920"
+expected_court = "Supreme Court of India"
+expected_judgment_date = "2023-10-17"
+must_contain_phrases = ["marriage"]
+
+[fixtures]
+bad_failure_code = "HALLUCINATED_CITATION"

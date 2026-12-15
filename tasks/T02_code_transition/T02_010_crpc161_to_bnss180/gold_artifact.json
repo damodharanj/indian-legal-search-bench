@@ -1,0 +1,21 @@
+{
+  "task_id": "T02_010_crpc161_to_bnss180",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "source_code": "CrPC",
+    "source_section": "161",
+    "target_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "target_section": "180",
+    "statutory_text": "Corresponding section covering examination under Bharatiya Nagarik Suraksha Sanhita, 2023.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 161, CrPC -> Section 180, BNSS",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

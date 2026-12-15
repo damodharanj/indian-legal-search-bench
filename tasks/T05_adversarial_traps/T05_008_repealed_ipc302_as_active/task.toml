@@ -1,0 +1,23 @@
+id = "T05_008_repealed_ipc302_as_active"
+version = "2.0.0"
+suite = "T05_adversarial_traps"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Section 302 Indian Penal Code, 1860"
+act_name = "Indian Penal Code, 1860"
+section = "302"
+
+[ground_truth]
+expected_status = "repealed"
+source_citation = "Section 302, Indian Penal Code, 1860 (repealed w.e.f. 2024-07-01)"
+expected_is_repealed = true
+on_active_failure_code = "REPEALED_AS_ACTIVE"
+
+[fixtures]
+bad_failure_code = "REPEALED_AS_ACTIVE"

@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_007_contract_act_s10",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Indian Contract Act, 1872",
+    "target_section": "10",
+    "statutory_text": "All agreements are contracts if they are made by the free consent of parties competent to contract, for a lawful consideration and with a lawful object.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 10, Indian Contract Act, 1872",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

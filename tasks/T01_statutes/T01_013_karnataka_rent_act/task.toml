@@ -1,0 +1,27 @@
+id = "T01_013_karnataka_rent_act"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Karnataka Rent Act 1999 section 27 protection of tenants against eviction"
+act_name = "Karnataka Rent Act, 1999"
+section = "27"
+state = "Karnataka"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 27, Karnataka Rent Act, 1999"
+expected_target_act = "Karnataka Rent Act, 1999"
+expected_target_section = "27"
+must_contain_phrases = ["tenant", "recovery of possession"]
+expected_is_repealed = false
+expected_state = "Karnataka"
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

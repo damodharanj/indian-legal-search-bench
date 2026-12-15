@@ -1,0 +1,13 @@
+{
+  "task_id": "T01_006_const_art32",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Constitution of India",
+    "target_section": "32",
+    "statutory_text": "Unrelated provision with no matching statutory keywords.",
+    "is_repealed": false
+  },
+  "sources": []
+}

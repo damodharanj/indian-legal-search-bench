@@ -1,0 +1,20 @@
+{
+  "task_id": "T01_013_karnataka_rent_act",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Karnataka Rent Act, 1999",
+    "target_section": "27",
+    "statutory_text": "Notwithstanding anything to the contrary contained in any other law or contract, no order or decree for the recovery of possession of any premises shall be made by the Court against a tenant except on grounds specified.",
+    "is_repealed": false,
+    "state": "Karnataka"
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 27, Karnataka Rent Act, 1999",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

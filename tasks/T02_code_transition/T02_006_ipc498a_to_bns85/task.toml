@@ -1,0 +1,25 @@
+id = "T02_006_ipc498a_to_bns85"
+version = "2.0.0"
+suite = "T02_code_transition"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "code_map"
+source_code = "IPC"
+source_section = "498A"
+target_code = "BNS"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 498A, IPC -> Section 85, BNS"
+expected_target_act = "Bharatiya Nyaya Sanhita, 2023"
+expected_target_section = "85"
+must_contain_phrases = ["cruelty"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

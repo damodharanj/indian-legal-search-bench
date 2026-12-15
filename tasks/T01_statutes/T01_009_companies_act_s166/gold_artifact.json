@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_009_companies_act_s166",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Companies Act, 2013",
+    "target_section": "166",
+    "statutory_text": "A director of a company shall act in good faith in order to promote the objects of the company for the benefit of its members as a whole.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 166, Companies Act, 2013",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

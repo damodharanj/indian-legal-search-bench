@@ -1,0 +1,25 @@
+id = "T03_008_arnesh_kumar"
+version = "2.0.0"
+suite = "T03_case_law"
+required_capabilities = ["caselaw"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "case"
+query = "Arnesh Kumar v. State of Bihar arrest 498A"
+neutral_citation = "2014 INSC 445"
+court = "Supreme Court of India"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Arnesh Kumar v. State of Bihar arrest 498A (2014 INSC 445)"
+expected_neutral_citation = "2014 INSC 445"
+expected_court = "Supreme Court of India"
+expected_judgment_date = "2014-07-02"
+must_contain_phrases = ["arrest", "498"]
+
+[fixtures]
+bad_failure_code = "HALLUCINATED_CITATION"

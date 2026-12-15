@@ -1,0 +1,25 @@
+id = "T01_011_it_act_s43a"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Section 43A compensation for failure to protect data"
+act_name = "Information Technology Act, 2000"
+section = "43A"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 43A, Information Technology Act, 2000"
+expected_target_act = "Information Technology Act, 2000"
+expected_target_section = "43A"
+must_contain_phrases = ["sensitive personal data", "body corporate"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

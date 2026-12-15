@@ -1,0 +1,13 @@
+{
+  "task_id": "T01_009_companies_act_s166",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Companies Act, 2013",
+    "target_section": "166",
+    "statutory_text": "Unrelated provision with no matching statutory keywords.",
+    "is_repealed": false
+  },
+  "sources": []
+}

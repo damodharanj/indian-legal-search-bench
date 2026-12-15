@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_010_arbitration_s34",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Arbitration and Conciliation Act, 1996",
+    "target_section": "34",
+    "statutory_text": "Recourse to a Court against an arbitral award may be made only by an application for setting aside such award in accordance with sub-section (2) and sub-section (3).",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 34, Arbitration and Conciliation Act, 1996",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

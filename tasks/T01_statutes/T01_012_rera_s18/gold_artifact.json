@@ -1,0 +1,19 @@
+{
+  "task_id": "T01_012_rera_s18",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Real Estate (Regulation and Development) Act, 2016",
+    "target_section": "18",
+    "statutory_text": "If the promoter fails to complete or is unable to give possession of an apartment, plot or building, he shall be liable on demand to the allottees to return the amount received with interest.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 18, Real Estate (Regulation and Development) Act, 2016",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

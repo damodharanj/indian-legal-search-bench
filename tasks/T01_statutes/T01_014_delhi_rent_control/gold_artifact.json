@@ -1,0 +1,20 @@
+{
+  "task_id": "T01_014_delhi_rent_control",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Delhi Rent Control Act, 1958",
+    "target_section": "14",
+    "statutory_text": "Notwithstanding anything to the contrary contained in any other law or contract, no order or decree for the recovery of possession of any premises shall be made by any court or Controller in favour of the landlord against a tenant.",
+    "is_repealed": false,
+    "state": "Delhi"
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 14, Delhi Rent Control Act, 1958",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

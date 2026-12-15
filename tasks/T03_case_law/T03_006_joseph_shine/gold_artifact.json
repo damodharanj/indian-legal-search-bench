@@ -1,0 +1,23 @@
+{
+  "task_id": "T03_006_joseph_shine",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "2018 INSC 898",
+    "court": "Supreme Court of India",
+    "judgment_date": "2018-09-27",
+    "bench": [
+      "Supreme Court Bench"
+    ],
+    "judgment_text": "Landmark judgment text containing 497 adultery.",
+    "citations": []
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in",
+      "citation": "2018 INSC 898",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

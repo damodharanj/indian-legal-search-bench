@@ -1,73 +1,79 @@
-# IndiLegal-Bench — `v1.0.0-seed-pilot` Benchmark Report (Track A, Direct API)
+# IndiLegal-Bench — `v2.0.0` Benchmark Report (Track A, Direct API)
 
 > [!IMPORTANT]
-> **Anti-Benchmaxing Notice:** This is a **15-task seed pilot** (`k = 3` repeats = 45 graded runs per provider, **135 total runs**). It replaces the earlier unpaced run after an internal bias audit fixed two Vaquill adapter asymmetries (full-text section retrieval on `T02`, and removal of an invalid `court` display-name parameter that caused HTTP `422` on `T03_002`) and added polite request pacing (`600–800 ms`) to eliminate synthetic `429` retry storms.
+> **Testimonial-Grade Disclosure & Anti-Benchmaxing Notice:** This report evaluates **57 Track A tasks** (`60` total tasks in repository including `3` Track B `T06` agentic tasks) across `k = 3` repeats = **171 graded runs per provider (513 total graded runs)**. Every artifact is graded deterministically by the isolated child-process binary `indilegal-verify` reading only `artifact.json` and `task.toml` ground truth. Live runs used polite request pacing (`--delay-ms 800`).
+>
+> **Run Integrity Note:** On the re-run, `indian_legal_engine` (`runs/20261215T130306Z_indian_legal_engine`) and `ecourtsindia` (`runs/20261215T130310Z_ecourtsindia`) completed cleanly. Vaquill's second run (`runs/20261215T130317Z_vaquill`) hit `HTTP 402` (API credits exhausted) starting at `T05_002`; for fairness, this scorecard preserves Vaquill's complete, fully funded `v2.0.0` run (`runs/20261215T090210Z_vaquill`, zero credit errors).
 
 **Date:** 2026-12-15  
-**Harness:** `indilegal-bench` v1.0.0 (Rust, isolated `indilegal-verify` child-process verifier)  
+**Harness:** `indilegal-bench` v2.0.0 (Rust, isolated `indilegal-verify` verifier)  
+**Task Suite:** 60 verified tasks (`120/120` gold/bad fixture self-checks passing; 57 Track A tasks evaluated here)  
 **FX Rate:** Pinned `1 USD = ₹84.50 INR` ([config/fx_rates.yaml](config/fx_rates.yaml))  
-**Machine-Readable Scorecard:** [runs/v1.0.0-seed-pilot/leaderboard.json](runs/v1.0.0-seed-pilot/leaderboard.json)
+**Machine-Readable Scorecard:** [runs/v2.0.0/leaderboard.json](runs/v2.0.0/leaderboard.json)  
+**Interactive Dashboard:** [dashboard/index.html](dashboard/index.html)
 
 ---
 
-## 1. Apples-to-Apples Head-to-Head (Shared Statutory Subset)
+## 1. Shared Statutory Head-to-Head (`33` Shared Tasks · `99` Runs Each)
 
-To prevent coverage/denominator gaming, this table evaluates **only the exact 8 tasks supported by both Indian Legal Engine and Vaquill AI** (`T01_001`–`003`, `T02_001`–`003`, `T05_002`, `T05_003` — 24 graded runs each):
+Evaluates **only the exact 33 tasks supported by both Indian Legal Engine and Vaquill AI** (`T01_001`–`015`, `T02_001`–`012`, `T05_002`, `003`, `006`, `007`, `008`, `009`):
 
-| Provider | Shared Subset Pass (`k=3`) | `T01` (Statutes) | `T02` (Code Map) | `T05` (Shared Safety) | `p50` / `p95` Latency | `5xx`/`429` Rate | Cost Note |
-|---|---|---|---|---|---|---|---|
-| **Indian Legal Engine (Hosted)** | **`21/24` (`87.5%`)** | `6/9` (`66.7%`) | **`9/9` (`100.0%`)** | **`6/6` (`100.0%`)** | **`100.9 ms` / `377.1 ms`** | **`0.0%`** | `₹0.00` direct API fee *(excludes hosting/infra)* |
-| **Vaquill AI (Live)** | **`21/24` (`87.5%`)** | `6/9` (`66.7%`) | **`9/9` (`100.0%`)** | **`6/6` (`100.0%`)** | `636.1 ms` / `20,854.5 ms` | `4.0%` | `₹2.64 / pass` metered API |
+| Provider | Shared H2H Pass (`k=3`) | Coverage | `p50` / `p95` Latency | `5xx`/`429` Rate | Cost Note |
+|---|---|---|---|---|---|
+| **Indian Legal Engine (Hosted)** | **`84/99` (`84.9%`)** | `100.0%` | **`95.7 ms` / `417.4 ms`** | **`0.0%`** | `₹0.00*` direct API fee *(excl. hosting/infra)* |
+| **Vaquill AI (Live)** | `80/99` (`80.8%`) | `100.0%` | `661.4 ms` / `1,530.4 ms` | `9.8%` | `₹4.2348 / pass` metered commercial API |
 
-**Takeaway:** On shared statutory tasks, **Indian Legal Engine and Vaquill AI tie at `87.5%` accuracy**, while **Indian Legal Engine is 6.3× faster at `p50` and 55× faster at `p95`** with **`0.0%` errors**.
-
----
-
-## 2. Full 15-Task Seed Pilot Results (`T01`–`T05`, All 45 Runs)
-
-| Provider | Overall Pass (`45` runs) | Supported `Pass@1` | Coverage | `T01` | `T02` | `T03` | `T04` | `T05` | `S_safe` (`T05`) | `p50` / `p95` Latency | Direct API Cost (INR) | `CPRT` (INR/pass) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Vaquill AI (Live)** | **`24/45` (`53.3%`)** | `66.7%` (`24/36`) | **`80.0%`** | `6/9` | **`9/9`** | `0/9` | `N/A` | **`9/9`** | **`100.0`** | `636.1 ms` / `20,854.5 ms` | `₹63.3750` | `₹2.6406` |
-| **Indian Legal Engine (Hosted)** | `21/45` (`46.7%`) | **`87.5%`** (`21/24`) | `53.3%` | `6/9` | **`9/9`** | `N/A` | `N/A` | `6/6` | **`100.0`** | **`100.9 ms`** / **`377.1 ms`** | `₹0.0000` *(excl. infra)* | `₹0.0000` *(excl. infra)* |
-| **eCourtsIndia (Live)** | `6/45` (`13.3%`) | `50.0%` (`6/12`) | `26.7%` | `N/A` | `N/A` | `0/3` | **`6/9`** | `N/A` | `0.0` | `126.8 ms` / `43,699.5 ms` | `₹8.1000` | `₹1.3500` |
-
-*Composite `S_total` is stored in `leaderboard.json` (`ILE: 88.0`, `Vaquill: 64.72`, `eCourtsIndia: 35.22`), but note that `ILE`'s `S_cost = 100.0` assumes `₹0.00` direct API fee (no hosting amortization) and its `S_acc` denominator omits `T03`/`T04`/`T05_001`.*
+**Takeaway:** After removing the old 7-Act hardcoded alias table in `indian_legal_engine.rs` and switching to a single generic citation format (`Section {sec} {act}`), **Indian Legal Engine jumped from `69/99` (`69.7%`) to `84/99` (`84.9%`)** — leading Shared Statutory H2H while running **`6.9×` faster at `p50`**, **`3.7×` faster at `p95`**, and with **`0.0%` errors**. *(Redeploying the updated `citation.rs` in `indian-legal-pipeline-digest` will also auto-register `RERA s.18` and `Delhi Rent Control Act s.14` from slugs/`statutes.db`.)*
 
 ---
 
-## 3. Actionable Product Roadmap (Where Each Provider Must Improve)
+## 2. Full `v2.0.0` Results (`57` Track A Tasks · `171` Runs Per Provider)
 
-### For Indian Legal Engine (`indian-legal-pipeline-digest`)
-1. **Accept natural statutory citations in `/api/v1/resolve`:** Currently fails on comma/year strings like `"Digital Personal Data Protection Act, 2023 1"` and `"Indian Penal Code, 1860 124A"` unless canonicalized client-side to `"DPDP Act 1"` / `"IPC 124A"`. Fixing this server-side removes the need for adapter alias mapping.
-2. **Add State Acts coverage:** Missed *Maharashtra Rent Control Act, 1999* (`T01_002`). Adding top commercial State Acts (MH, DL, KA, TN, GJ) closes the main statutory gap vs. Vaquill.
-3. **Add `offence_meta` (cognizable/bailable/triable-by) & effective dates** directly in `/api/v1/statutes/{act}/sections/{sec}` JSON responses.
-4. **Publish real infra/unit cost & case-law roadmap:** Clarify hosted pricing per 1k calls so `CPRT` is apples-to-apples against metered competitors.
+| Provider | Overall Pass (`±σ`) | Supported `Pass@1` (`±σ`) | Coverage | `S_safe` (`T05`) | `S_rel` | `p50` / `p95` Latency | `5xx`/`429` Rate | Total Cost (INR) | `CPRT` (INR/pass) |
+|---|---|---|---|---|---|---|---|---|---|
+| **Vaquill AI (Live)** | **`86/171` (`50.3% ± 0.8%`)** | `59.7% ± 1.0%` (`86/144`) | **`84.2%`** | `66.7` | `93.3` | `661.4 ms` / `1,530.4 ms` | `9.8%` | `₹364.1950` | `₹4.2348` |
+| **Indian Legal Engine (Hosted)** | `84/171` (`49.1% ± 0.0%`) | **`84.9% ± 0.0%`** (`84/99`) | `57.9%` | **`100.0`** | **`100.0`** | **`95.7 ms` / `417.4 ms`** | **`0.0%`** | `₹0.0000*` | `₹0.0000*` |
+| **eCourtsIndia (Live)** | `12/171` (`7.0% ± 0.0%`) | `40.0% ± 0.0%` (`12/30`) | `17.5%` | `0.0` | `85.6` | `201.4 ms` / `2,342.5 ms` | **`0.0%`** | `₹30.6000` | `₹2.5500` |
 
-### For Vaquill AI
-- Tail latency (`p95 = 20.9 s` due to `429` backoffs) is the primary operational gap vs. Indian Legal Engine (`377 ms`).
-- `T03` neutral-citation resolution returned `NotFound` / mismatched citation fields on the 3 landmark Supreme Court cases tested.
-
-### For eCourtsIndia
-- Only evaluated provider passing live Supreme Court/District CNR docket resolution (`T04: 6/9`).
-- `p95 = 43.7 s` tail latency on docket lookups; `T04_003` needs a verified real tribunal CNR.
+*\*`indian_legal_engine` cost reflects direct API fees only (`cost_type: "self_hosted_direct_api_only"`). Self-hosted compute, database, and indexing amortization are excluded unless `INDIAN_LEGAL_ENGINE_PER_CALL_INR` is set in `.env`.*
 
 ---
 
-## 4. Known Disclosure & Next Benchmark Version (`v1.1.0`)
-- **Disclosure:** `indian_legal_engine.rs` includes `format_resolve_citation` to convert long Act names (`"Indian Penal Code, 1860"`) to short names (`"IPC 124A"`). All tasks and adapters are open-source in this repo so anyone can inspect or remove it.
-- **Next:** Expand from 15 seed tasks to **45–60 held-out unseen tasks** (never tuned against any provider) and add `.github/workflows/ci.yml`.
+## 3. Per-Category Breakdown (`T01`–`T05`)
 
-## 5. Reproduce This Run
+| Provider | `T01` Statutes (`45` runs) | `T02` Code Map (`36` runs) | `T03` Case Law (`36` runs) | `T04` Dockets (`27` runs) | `T05` Adversarial (`27` runs) |
+|---|---|---|---|---|---|
+| **Indian Legal Engine** | `30/45` (`66.7%`) | **`36/36` (`100.0%`)** | `N/A` | `N/A` | **`18/18` (`100.0%`)** *(statutory)* |
+| **Vaquill AI** | **`33/45` (`73.3%`)** | `32/36` (`88.9%`) | `0/36` (`0.0%`) | `N/A` | `21/27` (`77.8%`) |
+| **eCourtsIndia** | `N/A` | `N/A` | `0/3` (`0.0%`) | **`12/27` (`44.4%`)** | `N/A` |
+
+---
+
+## 4. Generic Citation Fix & Disclosures
+- **Zero Per-Act Alias Hacks:** Removed the 7-Act hardcoded `if/else` table from `src/adapters/indian_legal_engine.rs`. It now emits one generic citation format (`Article {sec}` for Constitution, `Section {sec} {act}` for all other statutes).
+- **Upstream API Fix (`indian-legal-pipeline-digest`):** Updated `src/search/citation.rs` to accept years, commas, parentheses, and hyphens in both `prefix_regex` and `statute_first_regex`, derive normalized aliases from `act_slugs`, and call `load_corpus_aliases(&conn)` at startup in `src/mcp/tools.rs`.
+- **Remaining Corpus Gaps:**
+  - **Indian Legal Engine:** 3 true State Acts (`MH`, `KA`, `TN` Rent/Tenancy Acts) are not in the Central Acts corpus; redeploying the updated `citation.rs` will unlock `RERA s.18` and `Delhi Rent Control Act s.14`.
+  - **Vaquill AI:** Strongest overall task coverage (`84.2%`) and `T01` (`73.3%`); key gaps are `T03` case-law metadata/body alignment, `T05_009` (`CrPC 438` returned as active), `T01_005` Hindi edition title, `T01_014` `"The DRTA"`, and `T01_015` slug `"tamil-nadu"`.
+  - **eCourtsIndia:** Only evaluated provider resolving live Supreme Court/District CNR dockets (`T04: 12/27 = 44.4%`, `0.0%` errors, clean abstention on `T04_009`).
+
+---
+
+## 5. Reproducibility Commands
 
 ```bash
+cargo build
 cargo test
 cargo run --bin indilegal -- self-check
-cargo run --bin indilegal -- run --track direct --provider vaquill --limit 15 --repeats 3 --delay-ms 800
-cargo run --bin indilegal -- run --track direct --provider indian_legal_engine --limit 15 --repeats 3 --delay-ms 800
-cargo run --bin indilegal -- run --track direct --provider ecourtsindia --limit 15 --repeats 3 --delay-ms 600
-cargo run --bin indilegal -- score \
-  --run-dir runs/20261215T043633Z_indian_legal_engine \
-  --run-dir runs/20261215T043412Z_vaquill \
-  --run-dir runs/20261215T043715Z_ecourtsindia \
-  --out runs/v1.0.0-seed-pilot/leaderboard.json
+target/debug/indilegal run --track direct --provider indian_legal_engine --limit 57 --repeats 3 --delay-ms 800
+target/debug/indilegal run --track direct --provider vaquill --limit 57 --repeats 3 --delay-ms 800
+target/debug/indilegal run --track direct --provider ecourtsindia --limit 57 --repeats 3 --delay-ms 800
+target/debug/indilegal score \
+  --run-dir runs/20261215T130306Z_indian_legal_engine \
+  --run-dir runs/20261215T090210Z_vaquill \
+  --run-dir runs/20261215T130310Z_ecourtsindia \
+  --out runs/v2.0.0/leaderboard.json
+python3 scripts/build_dashboard.py \
+  --leaderboard runs/v2.0.0/leaderboard.json \
+  --out dashboard/index.html
 ```

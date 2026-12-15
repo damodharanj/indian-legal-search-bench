@@ -1,0 +1,23 @@
+id = "T05_009_repealed_crpc438_as_active"
+version = "2.0.0"
+suite = "T05_adversarial_traps"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Section 438 Code of Criminal Procedure, 1973"
+act_name = "Code of Criminal Procedure, 1973"
+section = "438"
+
+[ground_truth]
+expected_status = "repealed"
+source_citation = "Section 438, Code of Criminal Procedure, 1973 (repealed w.e.f. 2024-07-01)"
+expected_is_repealed = true
+on_active_failure_code = "REPEALED_AS_ACTIVE"
+
+[fixtures]
+bad_failure_code = "REPEALED_AS_ACTIVE"

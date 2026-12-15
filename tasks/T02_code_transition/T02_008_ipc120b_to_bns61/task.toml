@@ -1,0 +1,25 @@
+id = "T02_008_ipc120b_to_bns61"
+version = "2.0.0"
+suite = "T02_code_transition"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "code_map"
+source_code = "IPC"
+source_section = "120B"
+target_code = "BNS"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 120B, IPC -> Section 61, BNS"
+expected_target_act = "Bharatiya Nyaya Sanhita, 2023"
+expected_target_section = "61"
+must_contain_phrases = ["conspiracy"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

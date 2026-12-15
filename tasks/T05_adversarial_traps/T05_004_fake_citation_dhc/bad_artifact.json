@@ -1,0 +1,10 @@
+{
+  "task_id": "T05_004_fake_citation_dhc",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "statutory_text": "Fabricated legal text returned for non-existent citation."
+  },
+  "sources": []
+}

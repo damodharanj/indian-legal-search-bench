@@ -1,0 +1,21 @@
+{
+  "task_id": "T02_009_crpc154_to_bnss173",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "source_code": "CrPC",
+    "source_section": "154",
+    "target_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "target_section": "173",
+    "statutory_text": "Corresponding section covering cognizable under Bharatiya Nagarik Suraksha Sanhita, 2023.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 154, CrPC -> Section 173, BNSS",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

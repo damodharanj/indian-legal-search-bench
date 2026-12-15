@@ -1,0 +1,21 @@
+{
+  "task_id": "T02_005_ipc375_to_bns63",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "source_code": "IPC",
+    "source_section": "375",
+    "target_act": "Bharatiya Nyaya Sanhita, 2023",
+    "target_section": "63",
+    "statutory_text": "Corresponding section covering rape under Bharatiya Nyaya Sanhita, 2023.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 375, IPC -> Section 63, BNS",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

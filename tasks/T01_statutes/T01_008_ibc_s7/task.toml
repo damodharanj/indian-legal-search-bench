@@ -1,0 +1,25 @@
+id = "T01_008_ibc_s7"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Section 7 initiation of corporate insolvency resolution process by financial creditor"
+act_name = "Insolvency and Bankruptcy Code, 2016"
+section = "7"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 7, Insolvency and Bankruptcy Code, 2016"
+expected_target_act = "Insolvency and Bankruptcy Code, 2016"
+expected_target_section = "7"
+must_contain_phrases = ["financial creditor", "default"]
+expected_is_repealed = false
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

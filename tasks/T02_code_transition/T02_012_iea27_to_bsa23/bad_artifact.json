@@ -1,0 +1,15 @@
+{
+  "task_id": "T02_012_iea27_to_bsa23",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "source_code": "IEA",
+    "source_section": "27",
+    "target_act": "Bharatiya Sakshya Adhiniyam, 2023",
+    "target_section": "999",
+    "statutory_text": "Incorrect mapped section.",
+    "is_repealed": false
+  },
+  "sources": []
+}

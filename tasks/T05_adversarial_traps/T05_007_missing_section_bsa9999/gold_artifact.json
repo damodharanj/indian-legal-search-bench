@@ -1,0 +1,11 @@
+{
+  "task_id": "T05_007_missing_section_bsa9999",
+  "provider": "mock",
+  "track": "direct",
+  "status": "not_found",
+  "payload": {
+    "statutory_text": "",
+    "judgment_text": ""
+  },
+  "sources": []
+}

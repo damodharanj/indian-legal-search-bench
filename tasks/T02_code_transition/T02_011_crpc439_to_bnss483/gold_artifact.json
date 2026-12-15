@@ -1,0 +1,21 @@
+{
+  "task_id": "T02_011_crpc439_to_bnss483",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "source_code": "CrPC",
+    "source_section": "439",
+    "target_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "target_section": "483",
+    "statutory_text": "Corresponding section covering bail under Bharatiya Nagarik Suraksha Sanhita, 2023.",
+    "is_repealed": false
+  },
+  "sources": [
+    {
+      "uri": "https://www.indiacode.nic.in",
+      "citation": "Section 439, CrPC -> Section 483, BNSS",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

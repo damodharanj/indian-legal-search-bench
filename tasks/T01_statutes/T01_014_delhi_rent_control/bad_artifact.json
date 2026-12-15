@@ -1,0 +1,14 @@
+{
+  "task_id": "T01_014_delhi_rent_control",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Delhi Rent Control Act, 1958",
+    "target_section": "14",
+    "statutory_text": "Unrelated provision with no matching statutory keywords.",
+    "is_repealed": false,
+    "state": "Delhi"
+  },
+  "sources": []
+}

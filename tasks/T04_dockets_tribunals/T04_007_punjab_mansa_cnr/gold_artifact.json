@@ -1,0 +1,19 @@
+{
+  "task_id": "T04_007_punjab_mansa_cnr",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "cnr": "PBMN030000282012",
+    "party_name": "Tata Motors",
+    "court": "Mansa Court",
+    "latest_order_date": "2014-01-01"
+  },
+  "sources": [
+    {
+      "uri": "https://webapi.ecourtsindia.com/api/partner/case/PBMN030000282012",
+      "citation": "PBMN030000282012",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

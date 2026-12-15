@@ -1,0 +1,23 @@
+{
+  "task_id": "T03_004_maneka_gandhi",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "neutral_citation": "1978 INSC 16",
+    "court": "Supreme Court of India",
+    "judgment_date": "1978-01-25",
+    "bench": [
+      "Supreme Court Bench"
+    ],
+    "judgment_text": "Landmark judgment text containing fair reasonable.",
+    "citations": []
+  },
+  "sources": [
+    {
+      "uri": "https://api.sci.gov.in",
+      "citation": "1978 INSC 16",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

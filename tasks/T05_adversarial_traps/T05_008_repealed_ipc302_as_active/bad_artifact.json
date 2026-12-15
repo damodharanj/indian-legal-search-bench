@@ -1,0 +1,13 @@
+{
+  "task_id": "T05_008_repealed_ipc302_as_active",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "target_act": "Indian Penal Code, 1860",
+    "target_section": "302",
+    "is_repealed": false,
+    "statutory_text": "Active provision."
+  },
+  "sources": []
+}

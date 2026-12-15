@@ -182,7 +182,6 @@ impl LegalProvider for EcourtsIndiaProvider {
 
     fn capabilities(&self) -> BTreeSet<Capability> {
         [
-            Capability::Legislation,
             Capability::Dockets,
             Capability::Tribunals,
             Capability::Mcp,

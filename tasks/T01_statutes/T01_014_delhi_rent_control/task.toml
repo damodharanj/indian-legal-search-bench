@@ -1,0 +1,27 @@
+id = "T01_014_delhi_rent_control"
+version = "2.0.0"
+suite = "T01_statutes"
+required_capabilities = ["legislation"]
+tracks = ["direct", "agentic"]
+timeout_sec = 90
+max_tool_calls = 8
+repeats = 3
+
+[query]
+kind = "statute"
+query = "Delhi Rent Control Act 1958 section 14 protection of tenant against eviction"
+act_name = "Delhi Rent Control Act, 1958"
+section = "14"
+state = "Delhi"
+
+[ground_truth]
+expected_status = "found"
+source_citation = "Section 14, Delhi Rent Control Act, 1958"
+expected_target_act = "Delhi Rent Control Act, 1958"
+expected_target_section = "14"
+must_contain_phrases = ["tenant", "landlord"]
+expected_is_repealed = false
+expected_state = "Delhi"
+
+[fixtures]
+bad_failure_code = "ASSERTION_FAILED"

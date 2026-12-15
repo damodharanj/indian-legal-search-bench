@@ -1,0 +1,13 @@
+{
+  "task_id": "T04_005_mumbai_bhoiwada_cnr",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "cnr": "INVALID000000000",
+    "party_name": "Wrong Party",
+    "court": "Unknown",
+    "latest_order_date": "2000-01-01"
+  },
+  "sources": []
+}

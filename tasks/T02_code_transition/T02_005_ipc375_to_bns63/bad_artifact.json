@@ -1,0 +1,15 @@
+{
+  "task_id": "T02_005_ipc375_to_bns63",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "source_code": "IPC",
+    "source_section": "375",
+    "target_act": "Bharatiya Nyaya Sanhita, 2023",
+    "target_section": "999",
+    "statutory_text": "Incorrect mapped section.",
+    "is_repealed": false
+  },
+  "sources": []
+}

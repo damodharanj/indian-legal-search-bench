@@ -1,0 +1,19 @@
+{
+  "task_id": "T04_008_mumbai_finance_cnr",
+  "provider": "mock",
+  "track": "direct",
+  "status": "found",
+  "payload": {
+    "cnr": "MHMM150095822009",
+    "party_name": "Tata Motors Finance",
+    "court": "Bhoiwada Court",
+    "latest_order_date": "2017-01-01"
+  },
+  "sources": [
+    {
+      "uri": "https://webapi.ecourtsindia.com/api/partner/case/MHMM150095822009",
+      "citation": "MHMM150095822009",
+      "retrieved_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}
